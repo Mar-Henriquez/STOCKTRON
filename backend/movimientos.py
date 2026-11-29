@@ -528,6 +528,20 @@ def _registrar(con, direccion, producto_id, cantidad, tipo, usuario_id, datos, a
             cur = con.execute("UPDATE productos SET stock_actual = stock_actual + ? WHERE id = ?",
                               (cant, producto_id))
             nuevo = stock_ant + cant
+
+                    if tipo == "TE-01":
+                con.execute(
+                    """
+                    UPDATE productos
+                    SET costo_referencia = ?
+                    WHERE id = ?
+                    """,
+                    (
+                        float(datos["costo_unitario"]),
+                        producto_id
+                    )
+                )
+                        
         if cur.rowcount != 1:
             raise RuntimeError("No se pudo actualizar el stock")
 
