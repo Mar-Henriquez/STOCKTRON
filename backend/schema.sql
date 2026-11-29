@@ -10,6 +10,8 @@ CREATE TABLE IF NOT EXISTS productos (
     marca           TEXT,
     stock_actual    INTEGER NOT NULL DEFAULT 0
                     CHECK (stock_actual >= 0),
+    stock_reservado INTEGER NOT NULL DEFAULT 0
+                CHECK (stock_reservado >= 0),
     stock_minimo    INTEGER NOT NULL DEFAULT 0
                     CHECK (stock_minimo >= 0),
     stock_maximo    INTEGER
