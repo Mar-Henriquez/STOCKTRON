@@ -529,7 +529,7 @@ def _registrar(con, direccion, producto_id, cantidad, tipo, usuario_id, datos, a
                 "stock_nuevo": stock_ant
             }
 
-                if direccion == "SALIDA":
+        if direccion == "SALIDA":
 
             cur = con.execute(
                 """
