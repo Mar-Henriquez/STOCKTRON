@@ -4967,12 +4967,11 @@ if (
 
                 return false;
             }
-        }
-
+         
         const hoy =
-    new Date()
-        .toISOString()
-        .split("T")[0];
+            new Date()
+            .toISOString()
+            .split("T")[0];
 
 if (fechaFactura > hoy) {
 
@@ -4982,8 +4981,9 @@ if (fechaFactura > hoy) {
 
     return false;
 }
-        
 
+        }
+        
 
         if (
             origen === "TD-03" &&
