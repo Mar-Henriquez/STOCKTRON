@@ -225,11 +225,20 @@ def _validar(
 
     if direccion == "SALIDA":
 
-        if cant and cant > prod["stock_actual"]:
-            errores.append(
-                f"Stock insuficiente: solo hay "
-                f"{prod['stock_actual']} unidades disponibles."
-            )
+    stock_reservado = int(
+        prod["stock_reservado"] or 0
+    )
+
+    disponible = max(
+        int(prod["stock_actual"]) - stock_reservado,
+        0
+    )
+
+    if cant and cant > disponible:
+        errores.append(
+            f"Stock disponible insuficiente: solo hay "
+            f"{disponible} unidades no reservadas."
+        )
 
     else:
         errores += _validar_entrada(
@@ -520,9 +529,16 @@ def _registrar(con, direccion, producto_id, cantidad, tipo, usuario_id, datos, a
                 "stock_nuevo": stock_ant
             }
 
-        if direccion == "SALIDA":                      # la condición protege contra stock negativo
-            cur = con.execute("UPDATE productos SET stock_actual = stock_actual - ? "
-                              "WHERE id = ? AND stock_actual >= ?", (cant, producto_id, cant))
+        if direccion == "SALIDA":
+    cur = con.execute(
+        """
+        UPDATE productos
+        SET stock_actual = stock_actual - ?
+        WHERE id = ?
+          AND (stock_actual - stock_reservado) >= ?
+        """,
+        (cant, producto_id, cant)
+    )
             nuevo = stock_ant - cant
         else:
             cur = con.execute("UPDATE productos SET stock_actual = stock_actual + ? WHERE id = ?",
