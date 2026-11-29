@@ -5082,6 +5082,131 @@ if (origen !== "TD-03") {
     return;
 }
 
+            function actualizarAutorizacionPrecioDespacho() {
+
+    const producto =
+        obtenerProductoDespachoSeleccionado();
+
+    const camposAutorizacion =
+        document.getElementById(
+            "dispatchAuthorizationFields"
+        );
+
+    const usuarioAutorizante =
+        document.getElementById(
+            "dispatchAuthorizationUser"
+        );
+
+    const claveAutorizante =
+        document.getElementById(
+            "dispatchAuthorizationPassword"
+        );
+
+    if (!producto) {
+
+        camposAutorizacion.classList.add(
+            "hidden"
+        );
+
+        usuarioAutorizante.required = false;
+        claveAutorizante.required = false;
+
+        return;
+    }
+
+    const origen =
+        document.getElementById(
+            "dispatchOrigin"
+        ).value;
+
+    if (origen !== "TD-03") {
+
+        camposAutorizacion.classList.add(
+            "hidden"
+        );
+
+        usuarioAutorizante.required = false;
+        claveAutorizante.required = false;
+
+        return;
+    }
+
+    const precioManual =
+        Number(
+            document.getElementById(
+                "dispatchManualPrice"
+            ).value
+        );
+
+    if (
+        !Number.isFinite(precioManual) ||
+        precioManual <= 0
+    ) {
+
+        camposAutorizacion.classList.add(
+            "hidden"
+        );
+
+        usuarioAutorizante.required = false;
+        claveAutorizante.required = false;
+
+        return;
+    }
+
+    const tasaItbis =
+        Number(
+            producto.tasa_itbis || 0
+        );
+
+    const modoPrecio =
+        document.getElementById(
+            "dispatchPriceMode"
+        ).value;
+
+    const precioSinItbis =
+        modoPrecio === "CON_ITBIS"
+            ? precioManual / (1 + tasaItbis)
+            : precioManual;
+
+    const costoReferencia =
+        Number(
+            producto.costo_referencia || 0
+        );
+
+    const requiereAutorizacion =
+        costoReferencia > 0 &&
+        precioSinItbis < costoReferencia;
+
+    camposAutorizacion.classList.toggle(
+        "hidden",
+        !requiereAutorizacion
+    );
+
+    usuarioAutorizante.required =
+        requiereAutorizacion;
+
+    claveAutorizante.required =
+        requiereAutorizacion;
+}
+
+            document
+    .getElementById(
+        "dispatchManualPrice"
+    )
+    .addEventListener(
+        "input",
+        actualizarAutorizacionPrecioDespacho
+    );
+
+document
+    .getElementById(
+        "dispatchPriceMode"
+    )
+    .addEventListener(
+        "change",
+        actualizarAutorizacionPrecioDespacho
+    );
+            
 const precioManual =
     Number(
         document.getElementById(
