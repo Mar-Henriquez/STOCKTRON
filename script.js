@@ -4916,6 +4916,13 @@ function validarPasoDespacho() {
                     "Debes indicar el número de factura e-NCF."
                 );
 
+                        identificacionFiscal.required =
+            false;
+
+        identificacionFiscal.placeholder =
+            "RNC o cédula";
+                
+
                 return false;
             }
 
@@ -5090,6 +5097,11 @@ function actualizarTipoComprobanteDespacho() {
             "dispatchInvoiceType"
         );
 
+        const identificacionFiscal =
+        document.getElementById(
+            "dispatchTaxId"
+        );
+
     if (!factura) {
         tipo.value = "";
         return;
@@ -5098,22 +5110,39 @@ function actualizarTipoComprobanteDespacho() {
     const codigoTipo =
         factura.substring(1, 3);
 
-    if (codigoTipo === "31") {
+        if (codigoTipo === "31") {
 
         tipo.value =
             "31 · Crédito fiscal";
+
+        identificacionFiscal.required =
+            true;
+
+        identificacionFiscal.placeholder =
+            "RNC o cédula obligatorio";
 
     } else if (codigoTipo === "32") {
 
         tipo.value =
             "32 · Consumo";
 
+        identificacionFiscal.required =
+            false;
+
+        identificacionFiscal.placeholder =
+            "RNC o cédula opcional";
+
     } else {
 
         tipo.value =
             "Tipo no reconocido";
+
+        identificacionFiscal.required =
+            false;
+
+        identificacionFiscal.placeholder =
+            "RNC o cédula";
     }
-}
 
 
 document
