@@ -150,4 +150,188 @@ def reservar_stock_despacho(con, lineas):
             )
 
 def registrar_despacho(con, datos, lineas, usuario_id, ahora=None):
+        if ahora is None:
+        ahora = datetime.now()
+
+    errores = validar_lineas_despacho(
+        con,
+        lineas
+    )
+
+    if errores:
+        return {
+            "aprobado": False,
+            "errores": errores
+        }
+
+    folio = siguiente_folio_despacho(
+        con,
+        ahora
+    )
+
+    subtotal = sum(
+        float(linea.get("subtotal", 0))
+        for linea in lineas
+    )
+
+    itbis = sum(
+        float(linea.get("itbis_linea", 0))
+        for linea in lineas
+    )
+
+    total = sum(
+        float(linea.get("total_linea", 0))
+        for linea in lineas
+    )
+
+    con.execute("BEGIN IMMEDIATE")
+
+    try:
+        con.execute(
+            """
+            INSERT INTO despachos
+            (
+                folio,
+                origen,
+                factura,
+                tipo_comprobante,
+                fecha_factura,
+                cliente,
+                identificacion_fiscal,
+                telefono_cliente,
+                documento_respaldo,
+                metodo_entrega,
+                fecha_entrega,
+                transportista,
+                destinatario,
+                telefono_contacto,
+                provincia,
+                municipio,
+                sector,
+                direccion,
+                referencia,
+                numero_guia,
+                observacion,
+                subtotal,
+                itbis,
+                total,
+                estado,
+                fecha_hora,
+                usuario_id
+            )
+            VALUES (
+                ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
+                ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
+                ?, ?, ?, ?, ?, ?, ?
+            )
+            """,
+            (
+                folio,
+                datos.get("origen"),
+                datos.get("factura"),
+                datos.get("tipo_comprobante"),
+                datos.get("fecha_factura"),
+                datos.get("cliente"),
+                datos.get("identificacion_fiscal"),
+                datos.get("telefono_cliente"),
+                datos.get("documento_respaldo"),
+                datos.get("metodo_entrega"),
+                datos.get("fecha_entrega"),
+                datos.get("transportista"),
+                datos.get("destinatario"),
+                datos.get("telefono_contacto"),
+                datos.get("provincia"),
+                datos.get("municipio"),
+                datos.get("sector"),
+                datos.get("direccion"),
+                datos.get("referencia"),
+                datos.get("numero_guia"),
+                datos.get("observacion"),
+                subtotal,
+                itbis,
+                total,
+                "Aprobada",
+                ahora.isoformat(
+                    timespec="seconds"
+                ),
+                usuario_id
+            )
+        )
+
+        for linea in lineas:
+            con.execute(
+                """
+                INSERT INTO detalle_despacho
+                (
+                    despacho_folio,
+                    producto_id,
+                    cantidad,
+                    precio_sin_itbis,
+                    tasa_itbis,
+                    itbis_unitario,
+                    precio_con_itbis,
+                    subtotal,
+                    itbis_linea,
+                    total_linea,
+                    motivo_precio,
+                    autorizado_por
+                )
+                VALUES (
+                    ?, ?, ?, ?, ?, ?, ?,
+                    ?, ?, ?, ?, ?
+                )
+                """,
+                (
+                    folio,
+                    linea["producto_id"],
+                    int(linea["cantidad"]),
+                    float(
+                        linea["precio_sin_itbis"]
+                    ),
+                    float(
+                        linea["tasa_itbis"]
+                    ),
+                    float(
+                        linea["itbis_unitario"]
+                    ),
+                    float(
+                        linea["precio_con_itbis"]
+                    ),
+                    float(
+                        linea["subtotal"]
+                    ),
+                    float(
+                        linea["itbis_linea"]
+                    ),
+                    float(
+                        linea["total_linea"]
+                    ),
+                    linea.get(
+                        "motivo_precio"
+                    ),
+                    linea.get(
+                        "autorizado_por"
+                    )
+                )
+            )
+
+        reservar_stock_despacho(
+            con,
+            lineas
+        )
+
+        con.execute("COMMIT")
+
+    except Exception:
+        if con.in_transaction:
+            con.execute("ROLLBACK")
+        raise
+
+    return {
+        "aprobado": True,
+        "folio": folio,
+        "subtotal": subtotal,
+        "itbis": itbis,
+        "total": total
+    }
     
