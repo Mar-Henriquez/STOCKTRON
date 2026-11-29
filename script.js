@@ -5007,30 +5007,6 @@ function renderizarLineasDespacho() {
             cuerpo.appendChild(
                 fila
             );
-
-            fila
-                .querySelector(
-                    ".dispatch-remove-line"
-                )
-                .addEventListener(
-                    "click",
-                    () => {
-
-                        dispatchLines =
-                            dispatchLines.filter(
-                                item =>
-                                    item.productoId !==
-                                    linea.productoId
-                            );
-
-                        renderizarLineasDespacho();
-                    }
-                );
-    
-
-            cuerpo.appendChild(
-                fila
-            );
         }
     );
 
