@@ -5149,16 +5149,73 @@ document
                 return;
             }
 
-            const precioSinItbis =
-                Number(
-                    producto.precio_venta || 0
-                );
+            const origenDespacho =
+    document.getElementById(
+        "dispatchOrigin"
+    ).value;
 
-            const tasaItbis =
-                Number(
-                    producto.tasa_itbis || 0
-                );
+const tasaItbis =
+    Number(
+        producto.tasa_itbis || 0
+    );
 
+let precioSinItbis =
+    Number(
+        producto.precio_venta || 0
+    );
+
+if (origenDespacho === "TD-03") {
+
+    const modoPrecio =
+        document.getElementById(
+            "dispatchPriceMode"
+        ).value;
+
+    const precioImpuesto =
+        Number(
+            document.getElementById(
+                "dispatchManualPrice"
+            ).value
+        );
+
+    const motivoPrecio =
+        document.getElementById(
+            "dispatchPriceReason"
+        ).value.trim();
+
+    if (
+        !Number.isFinite(precioImpuesto) ||
+        precioImpuesto <= 0
+    ) {
+
+        mostrarToast(
+            "Debes indicar un precio impuesto válido."
+        );
+
+        return;
+    }
+
+    if (!motivoPrecio) {
+
+        mostrarToast(
+            "Debes indicar el motivo del precio impuesto."
+        );
+
+        return;
+    }
+
+    if (modoPrecio === "CON_ITBIS") {
+
+        precioSinItbis =
+            precioImpuesto /
+            (1 + tasaItbis);
+
+    } else {
+
+        precioSinItbis =
+            precioImpuesto;
+    }
+}
             const itbisUnitario =
                 precioSinItbis *
                 tasaItbis;
