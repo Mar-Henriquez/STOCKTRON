@@ -174,8 +174,7 @@ def _validar_entrada(con, prod, tipo, datos, ahora):
                     )
 
     return errores
-
-def _validar(
+    def _validar(
     con,
     direccion,
     prod,
@@ -216,7 +215,7 @@ def _validar(
             "un usuario administrador."
         )
 
-        for campo in CAMPOS_REQUERIDOS.get(tipo, []):
+    for campo in CAMPOS_REQUERIDOS.get(tipo, []):
         if campo not in datos:
             errores.append(
                 f"Falta el dato obligatorio: "
@@ -229,6 +228,7 @@ def _validar(
             precio_unitario = float(
                 datos.get("precio_unitario")
             )
+
         except (TypeError, ValueError):
             precio_unitario = None
 
@@ -239,6 +239,7 @@ def _validar(
             errores.append(
                 "El precio unitario debe ser mayor que cero."
             )
+
     if direccion == "SALIDA":
 
         stock_reservado = int(
@@ -264,7 +265,7 @@ def _validar(
             datos,
             ahora
         )
-        
+
     return errores
     
 def _buscar_proveedor_id(con, datos):
