@@ -5060,29 +5060,7 @@ function renderizarLineasDespacho() {
 
 
 
-document
-    .getElementById("dispatchProduct")
-    .addEventListener(
-        "change",
-        () => {
-
-            const producto =
-                obtenerProductoDespachoSeleccionado();
-
-            if (!producto) {
-                return;
-            }
-
-            const origen =
-    document.getElementById(
-        "dispatchOrigin"
-    ).value;
-
-if (origen !== "TD-03") {
-    return;
-}
-
-            function actualizarAutorizacionPrecioDespacho() {
+function actualizarAutorizacionPrecioDespacho() {
 
     const producto =
         obtenerProductoDespachoSeleccionado();
@@ -5189,7 +5167,16 @@ if (origen !== "TD-03") {
         requiereAutorizacion;
 }
 
-            document
+
+document
+    .getElementById("dispatchProduct")
+    .addEventListener(
+        "change",
+        actualizarAutorizacionPrecioDespacho
+    );
+
+
+document
     .getElementById(
         "dispatchManualPrice"
     )
@@ -5198,6 +5185,7 @@ if (origen !== "TD-03") {
         actualizarAutorizacionPrecioDespacho
     );
 
+
 document
     .getElementById(
         "dispatchPriceMode"
@@ -5205,67 +5193,6 @@ document
     .addEventListener(
         "change",
         actualizarAutorizacionPrecioDespacho
-    );
-            
-const precioManual =
-    Number(
-        document.getElementById(
-            "dispatchManualPrice"
-        ).value
-    );
-
-if (
-    !Number.isFinite(precioManual) ||
-    precioManual <= 0
-) {
-    return;
-}
-
-const tasaItbis =
-    Number(
-        producto.tasa_itbis || 0
-    );
-
-const modoPrecio =
-    document.getElementById(
-        "dispatchPriceMode"
-    ).value;
-
-const precioSinItbis =
-    modoPrecio === "CON_ITBIS"
-        ? precioManual / (1 + tasaItbis)
-        : precioManual;
-
-const costoReferencia =
-    Number(
-        producto.costo_referencia || 0
-    );
-
-const requiereAutorizacion =
-    costoReferencia > 0 &&
-    precioSinItbis < costoReferencia;
-
-const camposAutorizacion =
-    document.getElementById(
-        "dispatchAuthorizationFields"
-    );
-
-camposAutorizacion.classList.toggle(
-    "hidden",
-    !requiereAutorizacion
-);
-
-document.getElementById(
-    "dispatchAuthorizationUser"
-).required =
-    requiereAutorizacion;
-
-document.getElementById(
-    "dispatchAuthorizationPassword"
-).required =
-    requiereAutorizacion;
-            
-            }
     );
             
 
