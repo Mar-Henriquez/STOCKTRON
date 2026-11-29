@@ -170,68 +170,69 @@ def registrar_despacho(con, datos, lineas, usuario_id, ahora=None):
     )
 
     subtotal = 0.0
-itbis = 0.0
-total = 0.0
+    itbis = 0.0
+    total = 0.0
 
-for linea in lineas:
-    cantidad = int(
-        linea["cantidad"]
-    )
-
-    producto = con.execute(
-        """
-        SELECT *
-        FROM productos
-        WHERE id = ?
-        """,
-        (
-            linea["producto_id"],
+    for linea in lineas:
+        cantidad = int(
+            linea["cantidad"]
         )
-    ).fetchone()
 
-    tasa_itbis = float(
-        producto["tasa_itbis"] or 0
-    )
+        producto = con.execute(
+            """
+            SELECT *
+            FROM productos
+            WHERE id = ?
+            """,
+            (
+                linea["producto_id"],
+            )
+        ).fetchone()
 
-    precio_sin_itbis = float(
-        linea["precio_sin_itbis"]
-    )
+        tasa_itbis = float(
+            producto["tasa_itbis"] or 0
+        )
 
-    itbis_unitario = (
-        precio_sin_itbis *
-        tasa_itbis
-    )
+        precio_sin_itbis = float(
+            linea["precio_sin_itbis"]
+        )
 
-    precio_con_itbis = (
-        precio_sin_itbis +
-        itbis_unitario
-    )
+        itbis_unitario = (
+            precio_sin_itbis *
+            tasa_itbis
+        )
 
-    subtotal_linea = (
-        precio_sin_itbis *
-        cantidad
-    )
+        precio_con_itbis = (
+            precio_sin_itbis +
+            itbis_unitario
+        )
 
-    itbis_linea = (
-        itbis_unitario *
-        cantidad
-    )
+        subtotal_linea = (
+            precio_sin_itbis *
+            cantidad
+        )
 
-    total_linea = (
-        precio_con_itbis *
-        cantidad
-    )
+        itbis_linea = (
+            itbis_unitario *
+            cantidad
+        )
 
-    linea["tasa_itbis"] = tasa_itbis
-    linea["itbis_unitario"] = itbis_unitario
-    linea["precio_con_itbis"] = precio_con_itbis
-    linea["subtotal"] = subtotal_linea
-    linea["itbis_linea"] = itbis_linea
-    linea["total_linea"] = total_linea
+        total_linea = (
+            precio_con_itbis *
+            cantidad
+        )
 
-    subtotal += subtotal_linea
-    itbis += itbis_linea
-    total += total_linea
+        linea["tasa_itbis"] = tasa_itbis
+        linea["itbis_unitario"] = itbis_unitario
+        linea["precio_con_itbis"] = precio_con_itbis
+        linea["subtotal"] = subtotal_linea
+        linea["itbis_linea"] = itbis_linea
+        linea["total_linea"] = total_linea
+
+        subtotal += subtotal_linea
+        itbis += itbis_linea
+        total += total_linea
+
     con.execute("BEGIN IMMEDIATE")
 
     try:
