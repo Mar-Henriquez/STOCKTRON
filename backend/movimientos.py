@@ -529,20 +529,31 @@ def _registrar(con, direccion, producto_id, cantidad, tipo, usuario_id, datos, a
                 "stock_nuevo": stock_ant
             }
 
-        if direccion == "SALIDA":
-    cur = con.execute(
-        """
-        UPDATE productos
-        SET stock_actual = stock_actual - ?
-        WHERE id = ?
-          AND (stock_actual - stock_reservado) >= ?
-        """,
-        (cant, producto_id, cant)
-    )
+                if direccion == "SALIDA":
+
+            cur = con.execute(
+                """
+                UPDATE productos
+                SET stock_actual = stock_actual - ?
+                WHERE id = ?
+                  AND (stock_actual - stock_reservado) >= ?
+                """,
+                (cant, producto_id, cant)
+            )
+
             nuevo = stock_ant - cant
+
         else:
-            cur = con.execute("UPDATE productos SET stock_actual = stock_actual + ? WHERE id = ?",
-                              (cant, producto_id))
+
+            cur = con.execute(
+                """
+                UPDATE productos
+                SET stock_actual = stock_actual + ?
+                WHERE id = ?
+                """,
+                (cant, producto_id)
+            )
+
             nuevo = stock_ant + cant
 
             if tipo == "TE-01":
