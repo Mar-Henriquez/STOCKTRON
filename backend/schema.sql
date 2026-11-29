@@ -25,6 +25,9 @@ CREATE TABLE IF NOT EXISTS productos (
 precio_venta    REAL NOT NULL DEFAULT 0
                 CHECK (precio_venta >= 0),
 
+costo_referencia REAL NOT NULL DEFAULT 0
+                 CHECK (costo_referencia >= 0),
+
 tasa_itbis      REAL NOT NULL DEFAULT 0.18
                 CHECK (tasa_itbis IN (0, 0.16, 0.18))
 );
