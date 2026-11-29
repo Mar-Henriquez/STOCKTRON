@@ -1237,18 +1237,20 @@
                 <div class="form-group">
 
                     <label for="dispatchInvoiceType">
-                        Tipo de comprobante
-                    </label>
+    Tipo de comprobante
+</label>
 
-                    <select
-                        id="dispatchInvoiceType"
-                        required
-                    >
-                        <option value="">
-                            Selecciona el tipo
-                        </option>
+<input
+    type="text"
+    id="dispatchInvoiceType"
+    placeholder="Se determina por el e-NCF"
+    readonly
+>
 
-                        <option value="31">
+<small class="field-help">
+    El sistema identifica automáticamente el tipo según el e-NCF.
+</small>
+                    
                             31 · Crédito fiscal
                         </option>
 
