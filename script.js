@@ -5332,6 +5332,41 @@ if (origenDespacho === "TD-03") {
             precioImpuesto;
     }
 }
+
+                const costoReferencia =
+        Number(
+            producto.costo_referencia || 0
+        );
+
+    const requiereAutorizacion =
+        costoReferencia > 0 &&
+        precioSinItbis < costoReferencia;
+
+    if (requiereAutorizacion) {
+
+        const usuarioAutorizante =
+            document.getElementById(
+                "dispatchAuthorizationUser"
+            ).value.trim();
+
+        const claveAutorizante =
+            document.getElementById(
+                "dispatchAuthorizationPassword"
+            ).value;
+
+        if (
+            !usuarioAutorizante ||
+            !claveAutorizante
+        ) {
+
+            mostrarToast(
+                "Este precio requiere autorización de un administrador."
+            );
+
+            return;
+        }
+    }
+            
             const itbisUnitario =
                 precioSinItbis *
                 tasaItbis;
