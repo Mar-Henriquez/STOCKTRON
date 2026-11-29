@@ -510,6 +510,44 @@ def _registrar(con, direccion, producto_id, cantidad, tipo, usuario_id, datos, a
     try:
         prod = con.execute("SELECT * FROM productos WHERE id = ?", (producto_id,)).fetchone()
         stock_ant = prod["stock_actual"]
+                if tipo == "TS-01":
+
+            try:
+                precio_unitario = float(
+                    datos.get("precio_unitario")
+                )
+            except (TypeError, ValueError):
+                precio_unitario = None
+
+            if (
+                precio_unitario is not None
+                and precio_unitario > 0
+                and cant is not None
+                and cant > 0
+            ):
+                tasa_itbis = float(
+                    prod["tasa_itbis"] or 0
+                )
+
+                subtotal_venta = round(
+                    precio_unitario * cant,
+                    2
+                )
+
+                itbis_venta = round(
+                    subtotal_venta * tasa_itbis,
+                    2
+                )
+
+                total_venta = round(
+                    subtotal_venta + itbis_venta,
+                    2
+                )
+
+                datos["tasa_itbis"] = tasa_itbis
+                datos["subtotal_venta"] = subtotal_venta
+                datos["itbis_venta"] = itbis_venta
+                datos["total_venta"] = total_venta
         errores = _validar(con, direccion, prod, cant, tipo, usuario, datos, ahora)
         folio = _siguiente_folio(con, direccion, ahora)
 
