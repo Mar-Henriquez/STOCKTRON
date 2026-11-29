@@ -4098,6 +4098,13 @@ function obtenerDatosParticularesSalida() {
             valor("exitAuthorization");
     }
 
+        if (valor("exitUnitPrice")) {
+        datos.precio_unitario =
+            Number(
+                valor("exitUnitPrice")
+            );
+    }
+
 
     return datos;
 }
