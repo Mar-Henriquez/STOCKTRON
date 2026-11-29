@@ -216,14 +216,14 @@ def _validar(
             "un usuario administrador."
         )
 
-    for campo in CAMPOS_REQUERIDOS.get(tipo, []):
+        for campo in CAMPOS_REQUERIDOS.get(tipo, []):
         if campo not in datos:
             errores.append(
                 f"Falta el dato obligatorio: "
                 f"{campo.replace('_', ' ')}."
             )
 
-        if tipo == "TS-01":
+    if tipo == "TS-01":
 
         try:
             precio_unitario = float(
@@ -239,7 +239,6 @@ def _validar(
             errores.append(
                 "El precio unitario debe ser mayor que cero."
             )
-
     if direccion == "SALIDA":
 
         stock_reservado = int(
