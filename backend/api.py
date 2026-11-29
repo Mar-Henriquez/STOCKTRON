@@ -4,6 +4,7 @@ from datetime import datetime
 from flask import Flask, g, jsonify, request, send_from_directory
 
 import db
+from despachos import registrar_despacho
 from movimientos import (consultar_movimientos, estado_producto, obtener_producto,
                          registrar_entrada, registrar_salida)
 
