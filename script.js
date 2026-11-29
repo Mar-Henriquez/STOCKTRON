@@ -5322,50 +5322,50 @@ if (origenDespacho === "TD-03") {
 
     if (modoPrecio === "CON_ITBIS") {
 
-        precioSinItbis =
-            precioImpuesto /
-            (1 + tasaItbis);
+    precioSinItbis =
+        precioImpuesto /
+        (1 + tasaItbis);
 
-    } else {
+} else {
 
-        precioSinItbis =
-            precioImpuesto;
-    }
+    precioSinItbis =
+        precioImpuesto;
 }
 
-                const costoReferencia =
-        Number(
-            producto.costo_referencia || 0
+const costoReferencia =
+    Number(
+        producto.costo_referencia || 0
+    );
+
+const requiereAutorizacion =
+    costoReferencia > 0 &&
+    precioSinItbis < costoReferencia;
+
+if (requiereAutorizacion) {
+
+    const usuarioAutorizante =
+        document.getElementById(
+            "dispatchAuthorizationUser"
+        ).value.trim();
+
+    const claveAutorizante =
+        document.getElementById(
+            "dispatchAuthorizationPassword"
+        ).value;
+
+    if (
+        !usuarioAutorizante ||
+        !claveAutorizante
+    ) {
+
+        mostrarToast(
+            "Este precio requiere autorización de un administrador."
         );
 
-    const requiereAutorizacion =
-        costoReferencia > 0 &&
-        precioSinItbis < costoReferencia;
-
-    if (requiereAutorizacion) {
-
-        const usuarioAutorizante =
-            document.getElementById(
-                "dispatchAuthorizationUser"
-            ).value.trim();
-
-        const claveAutorizante =
-            document.getElementById(
-                "dispatchAuthorizationPassword"
-            ).value;
-
-        if (
-            !usuarioAutorizante ||
-            !claveAutorizante
-        ) {
-
-            mostrarToast(
-                "Este precio requiere autorización de un administrador."
-            );
-
-            return;
-        }
+        return;
     }
+}
+}
             
             const itbisUnitario =
                 precioSinItbis *
