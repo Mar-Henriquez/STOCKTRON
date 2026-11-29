@@ -1,4 +1,3 @@
-# Lógica de despachos
 from datetime import datetime
 
 
@@ -41,6 +40,7 @@ def calcular_disponible(producto):
         0
     )
 
+
 def validar_lineas_despacho(con, lineas):
     errores = []
 
@@ -49,41 +49,6 @@ def validar_lineas_despacho(con, lineas):
             "El despacho debe contener al menos un producto."
         )
         return errores
-
-    def reservar_stock_despacho(con, lineas):
-    for linea in lineas:
-        producto_id = str(
-            linea["producto_id"]
-        ).strip()
-
-        cantidad = int(
-            linea["cantidad"]
-        )
-
-        resultado = con.execute(
-            """
-            UPDATE productos
-            SET stock_reservado =
-                stock_reservado + ?
-            WHERE id = ?
-              AND (
-                    stock_actual -
-                    stock_reservado
-                  ) >= ?
-            """,
-            (
-                cantidad,
-                producto_id,
-                cantidad
-            )
-        )
-
-        if resultado.rowcount != 1:
-            raise RuntimeError(
-                f"No se pudo reservar stock para "
-                f"{producto_id}."
-            )
-            
 
     productos_vistos = set()
 
@@ -148,3 +113,38 @@ def validar_lineas_despacho(con, lineas):
             )
 
     return errores
+
+
+def reservar_stock_despacho(con, lineas):
+    for linea in lineas:
+        producto_id = str(
+            linea["producto_id"]
+        ).strip()
+
+        cantidad = int(
+            linea["cantidad"]
+        )
+
+        resultado = con.execute(
+            """
+            UPDATE productos
+            SET stock_reservado =
+                stock_reservado + ?
+            WHERE id = ?
+              AND (
+                    stock_actual -
+                    stock_reservado
+                  ) >= ?
+            """,
+            (
+                cantidad,
+                producto_id,
+                cantidad
+            )
+        )
+
+        if resultado.rowcount != 1:
+            raise RuntimeError(
+                f"No se pudo reservar stock para "
+                f"{producto_id}."
+            )
