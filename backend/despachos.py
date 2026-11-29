@@ -164,6 +164,43 @@ def registrar_despacho(con, datos, lineas, usuario_id, ahora=None):
             "errores": errores
         }
 
+        factura = str(
+        datos.get(
+            "factura",
+            ""
+        )
+    ).strip()
+
+    if (
+        datos.get("origen") in (
+            "TD-01",
+            "TD-02"
+        )
+        and factura
+    ):
+        despacho_existente = con.execute(
+            """
+            SELECT folio
+            FROM despachos
+            WHERE factura = ?
+              AND estado != 'Anulada'
+            LIMIT 1
+            """,
+            (
+                factura,
+            )
+        ).fetchone()
+
+        if despacho_existente is not None:
+            return {
+                "aprobado": False,
+                "errores": [
+                    "La factura "
+                    f"{factura} ya tiene el despacho "
+                    f"{despacho_existente['folio']}."
+                ]
+            }
+
     folio = siguiente_folio_despacho(
         con,
         ahora
