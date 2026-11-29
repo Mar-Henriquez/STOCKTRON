@@ -309,9 +309,14 @@ def _guardar_detalle(con, folio, cantidad, datos):
     en detalle_movimiento.
     """
 
-    proveedor_id = _buscar_proveedor_id(con, datos)
+    proveedor_id = _buscar_proveedor_id(
+        con,
+        datos
+    )
 
-    costo_unitario = datos.get("costo_unitario")
+    costo_unitario = datos.get(
+        "costo_unitario"
+    )
 
     try:
         costo_unitario = (
@@ -326,13 +331,10 @@ def _guardar_detalle(con, folio, cantidad, datos):
     total_compra = None
 
     if costo_unitario is not None:
-        try:
-            total_compra = round(
-                cantidad * float(costo_unitario),
-                2
-            )
-        except (TypeError, ValueError):
-            total_compra = None
+        total_compra = round(
+            cantidad * costo_unitario,
+            2
+        )
 
     con.execute(
         """
@@ -343,6 +345,11 @@ def _guardar_detalle(con, folio, cantidad, datos):
             factura,
             costo_unitario,
             total_compra,
+            precio_unitario,
+            tasa_itbis,
+            subtotal_venta,
+            itbis_venta,
+            total_venta,
             destino,
             destinatario,
             origen,
@@ -355,7 +362,10 @@ def _guardar_detalle(con, folio, cantidad, datos):
             fecha_vencimiento,
             observacion
         )
-        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+        VALUES (
+            ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?,
+            ?, ?, ?, ?, ?, ?, ?, ?, ?, ?
+        )
         """,
         (
             folio,
@@ -363,6 +373,11 @@ def _guardar_detalle(con, folio, cantidad, datos):
             datos.get("factura"),
             costo_unitario,
             total_compra,
+            datos.get("precio_unitario"),
+            datos.get("tasa_itbis"),
+            datos.get("subtotal_venta"),
+            datos.get("itbis_venta"),
+            datos.get("total_venta"),
             datos.get("destino"),
             datos.get("destinatario"),
             datos.get("origen"),
@@ -376,7 +391,6 @@ def _guardar_detalle(con, folio, cantidad, datos):
             datos.get("observacion"),
         )
     )
-
 
 def _guardar_lote(con, folio, producto_id, cantidad, datos):
     """
