@@ -4910,7 +4910,7 @@ function renderizarLineasDespacho() {
 
         cuerpo.innerHTML = `
             <tr>
-                <td colspan="8">
+               <td colspan="9">
                     Selecciona un producto para iniciar el despacho.
                 </td>
             </tr>
@@ -4994,11 +4994,44 @@ function renderizarLineasDespacho() {
                 </td>
             `;
 
+            <td>
+    <button
+        type="button"
+        class="secondary-button dispatch-remove-line"
+        data-product-id="${linea.productoId}"
+    >
+        Eliminar
+    </button>
+</td>
+    
+
             cuerpo.appendChild(
                 fila
             );
         }
     );
+
+fila
+    .querySelector(
+        ".dispatch-remove-line"
+    )
+    .addEventListener(
+        "click",
+        () => {
+
+            dispatchLines =
+                dispatchLines.filter(
+                    item =>
+                        item.productoId !==
+                        linea.productoId
+                );
+
+            renderizarLineasDespacho();
+        }
+    );
+
+
+
 
     totales.innerHTML = `
         <p>
