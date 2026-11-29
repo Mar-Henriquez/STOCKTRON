@@ -222,6 +222,14 @@ def iniciar_bd(con, con_datos_demo=True):
             """
         )
 
+    if "costo_referencia" not in columnas_productos:
+        con.execute(
+            """
+            ALTER TABLE productos
+            ADD COLUMN costo_referencia REAL DEFAULT 0
+            """
+        )
+
     con.execute(
         """
         UPDATE productos
@@ -238,6 +246,15 @@ def iniciar_bd(con, con_datos_demo=True):
         WHERE precio_venta IS NULL
         """
     )
+
+        con.execute(
+        """
+        UPDATE productos
+        SET costo_referencia = 0
+        WHERE costo_referencia IS NULL
+        """
+    )
+
 
     con.execute(
         """
