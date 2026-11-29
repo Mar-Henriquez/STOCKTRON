@@ -522,7 +522,8 @@ def _registrar(con, direccion, producto_id, cantidad, tipo, usuario_id, datos, a
     cant = _a_entero(cantidad)
     con.execute("BEGIN IMMEDIATE")      # bloquea la base: evita dos movimientos a la vez
     try:
-        prod = con.execute("SELECT * FROM productos WHERE id = ?", (producto_id,)).fetchone()
+        prod = con.execute("SELECT * FROM productos WHERE id = ?", 
+(producto_id,)).fetchone()
                 stock_ant = prod["stock_actual"]
 
         if tipo == "TS-01":
