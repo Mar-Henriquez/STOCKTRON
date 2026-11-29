@@ -4494,6 +4494,122 @@ document
         }
     );
 
+function actualizarPrecioSalida() {
+
+    const tipo =
+        document.getElementById(
+            "exitType"
+        ).value;
+
+    const resumen =
+        document.getElementById(
+            "exitPriceSummary"
+        );
+
+    if (
+        tipo !== "TS-01" ||
+        !resumen
+    ) {
+        return;
+    }
+
+    const productoId =
+        document.getElementById(
+            "exitProduct"
+        ).value;
+
+    const producto =
+        exitProducts.find(
+            item =>
+                item.id === productoId
+        );
+
+    const cantidad =
+        Number(
+            document.getElementById(
+                "exitQuantity"
+            ).value
+        );
+
+    const precio =
+        Number(
+            document.getElementById(
+                "exitUnitPrice"
+            )?.value
+        );
+
+    if (
+        !producto ||
+        !Number.isInteger(cantidad) ||
+        cantidad <= 0 ||
+        !Number.isFinite(precio) ||
+        precio <= 0
+    ) {
+        resumen.textContent =
+            "Ingresa cantidad y precio para calcular subtotal, ITBIS y total.";
+
+        return;
+    }
+
+    const tasa =
+        Number(
+            producto.tasa_itbis || 0
+        );
+
+    const subtotal =
+        precio * cantidad;
+
+    const itbis =
+        subtotal * tasa;
+
+    const total =
+        subtotal + itbis;
+
+    const dinero =
+        new Intl.NumberFormat(
+            "es-DO",
+            {
+                style: "currency",
+                currency: "DOP",
+                minimumFractionDigits: 2
+            }
+        );
+
+    resumen.innerHTML =
+        `Subtotal: ${dinero.format(subtotal)} · ` +
+        `ITBIS ${(tasa * 100).toFixed(0)}%: ${dinero.format(itbis)} · ` +
+        `<strong>Total: ${dinero.format(total)}</strong>`;
+}
+
+document
+    .getElementById("exitQuantity")
+    .addEventListener(
+        "input",
+        actualizarPrecioSalida
+    );
+
+document
+    .getElementById("exitProduct")
+    .addEventListener(
+        "change",
+        actualizarPrecioSalida
+    );
+
+document
+    .getElementById("exitDynamicFields")
+    .addEventListener(
+        "input",
+        event => {
+
+            if (
+                event.target.id ===
+                "exitUnitPrice"
+            ) {
+                actualizarPrecioSalida();
+            }
+        }
+    );
+
 
 document
     .getElementById("exitQuantity")
