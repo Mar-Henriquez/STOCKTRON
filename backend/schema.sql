@@ -171,6 +171,121 @@ CREATE TABLE IF NOT EXISTS lotes (
 );
 
 -- =========================================================
+-- DESPACHOS
+-- =========================================================
+CREATE TABLE IF NOT EXISTS despachos (
+    folio                   TEXT PRIMARY KEY,
+    origen                  TEXT NOT NULL
+                            CHECK (
+                                origen IN (
+                                    'TD-01',
+                                    'TD-02',
+                                    'TD-03'
+                                )
+                            ),
+
+    factura                 TEXT,
+    tipo_comprobante        TEXT,
+    fecha_factura           TEXT,
+
+    cliente                 TEXT NOT NULL,
+    identificacion_fiscal   TEXT,
+    telefono_cliente        TEXT,
+    documento_respaldo      TEXT,
+
+    metodo_entrega          TEXT NOT NULL
+                            CHECK (
+                                metodo_entrega IN (
+                                    'DOMICILIO',
+                                    'TRANSPORTISTA',
+                                    'RETIRO'
+                                )
+                            ),
+
+    fecha_entrega           TEXT NOT NULL,
+    transportista           TEXT,
+    destinatario            TEXT,
+    telefono_contacto       TEXT NOT NULL,
+
+    provincia               TEXT,
+    municipio               TEXT,
+    sector                  TEXT,
+    direccion               TEXT,
+    referencia              TEXT,
+    numero_guia             TEXT,
+    observacion             TEXT,
+
+    subtotal                REAL NOT NULL DEFAULT 0
+                            CHECK (subtotal >= 0),
+
+    itbis                   REAL NOT NULL DEFAULT 0
+                            CHECK (itbis >= 0),
+
+    total                   REAL NOT NULL DEFAULT 0
+                            CHECK (total >= 0),
+
+    estado                  TEXT NOT NULL DEFAULT 'Aprobada',
+
+    fecha_hora              TEXT NOT NULL,
+    usuario_id              TEXT NOT NULL,
+
+    FOREIGN KEY (usuario_id)
+        REFERENCES usuarios(id)
+        ON DELETE RESTRICT
+);
+
+
+-- =========================================================
+-- DETALLE DE DESPACHO
+-- =========================================================
+CREATE TABLE IF NOT EXISTS detalle_despacho (
+    id                  INTEGER PRIMARY KEY AUTOINCREMENT,
+    despacho_folio      TEXT NOT NULL,
+    producto_id         TEXT NOT NULL,
+
+    cantidad            INTEGER NOT NULL
+                        CHECK (cantidad > 0),
+
+    precio_sin_itbis    REAL NOT NULL
+                        CHECK (precio_sin_itbis >= 0),
+
+    tasa_itbis          REAL NOT NULL
+                        CHECK (
+                            tasa_itbis IN (
+                                0,
+                                0.16,
+                                0.18
+                            )
+                        ),
+
+    itbis_unitario      REAL NOT NULL
+                        CHECK (itbis_unitario >= 0),
+
+    precio_con_itbis    REAL NOT NULL
+                        CHECK (precio_con_itbis >= 0),
+
+    subtotal            REAL NOT NULL
+                        CHECK (subtotal >= 0),
+
+    itbis_linea         REAL NOT NULL
+                        CHECK (itbis_linea >= 0),
+
+    total_linea         REAL NOT NULL
+                        CHECK (total_linea >= 0),
+
+    motivo_precio       TEXT,
+    autorizado_por      TEXT,
+
+    FOREIGN KEY (despacho_folio)
+        REFERENCES despachos(folio)
+        ON DELETE RESTRICT,
+
+    FOREIGN KEY (producto_id)
+        REFERENCES productos(id)
+        ON DELETE RESTRICT
+);
+
+-- =========================================================
 -- ÍNDICES
 -- =========================================================
 
