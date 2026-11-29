@@ -4780,6 +4780,8 @@ document
 
 let dispatchStep = 1;
 let dispatchProducts = [];
+let dispatchLines = [];
+
 
 async function cargarDatosDespachos() {
 
@@ -4877,6 +4879,152 @@ function calcularDisponibleDespacho(producto) {
     );
 }
 
+function formatearDineroDespacho(valor) {
+
+    return new Intl.NumberFormat(
+        "es-DO",
+        {
+            style: "currency",
+            currency: "DOP",
+            minimumFractionDigits: 2
+        }
+    ).format(
+        Number(valor || 0)
+    );
+}
+
+
+function renderizarLineasDespacho() {
+
+    const cuerpo =
+        document.getElementById(
+            "dispatchProductLines"
+        );
+
+    const totales =
+        document.getElementById(
+            "dispatchTotals"
+        );
+
+    if (dispatchLines.length === 0) {
+
+        cuerpo.innerHTML = `
+            <tr>
+                <td colspan="8">
+                    Selecciona un producto para iniciar el despacho.
+                </td>
+            </tr>
+        `;
+
+        totales.innerHTML = `
+            <p>Subtotal: RD$ 0.00</p>
+            <p>ITBIS: RD$ 0.00</p>
+            <strong>Total: RD$ 0.00</strong>
+        `;
+
+        return;
+    }
+
+    cuerpo.innerHTML = "";
+
+    let subtotalGeneral = 0;
+    let itbisGeneral = 0;
+    let totalGeneral = 0;
+
+    dispatchLines.forEach(
+        linea => {
+
+            subtotalGeneral +=
+                linea.subtotal;
+
+            itbisGeneral +=
+                linea.itbisLinea;
+
+            totalGeneral +=
+                linea.totalLinea;
+
+            const fila =
+                document.createElement(
+                    "tr"
+                );
+
+            fila.innerHTML = `
+                <td>
+                    ${escapeHtml(linea.productoNombre)}
+                </td>
+
+                <td>
+                    ${linea.disponible}
+                </td>
+
+                <td>
+                    ${linea.cantidad}
+                </td>
+
+                <td>
+                    ${formatearDineroDespacho(
+                        linea.precioSinItbis
+                    )}
+                </td>
+
+                <td>
+                    ${
+                        linea.tasaItbis === 0
+                            ? "Exento"
+                            : `${linea.tasaItbis * 100}%`
+                    }
+                </td>
+
+                <td>
+                    ${formatearDineroDespacho(
+                        linea.itbisUnitario
+                    )}
+                </td>
+
+                <td>
+                    ${formatearDineroDespacho(
+                        linea.precioConItbis
+                    )}
+                </td>
+
+                <td>
+                    ${formatearDineroDespacho(
+                        linea.totalLinea
+                    )}
+                </td>
+            `;
+
+            cuerpo.appendChild(
+                fila
+            );
+        }
+    );
+
+    totales.innerHTML = `
+        <p>
+            Subtotal:
+            ${formatearDineroDespacho(
+                subtotalGeneral
+            )}
+        </p>
+
+        <p>
+            ITBIS:
+            ${formatearDineroDespacho(
+                itbisGeneral
+            )}
+        </p>
+
+        <strong>
+            Total:
+            ${formatearDineroDespacho(
+                totalGeneral
+            )}
+        </strong>
+    `;
+}
+
+
 
 document
     .getElementById("dispatchProduct")
@@ -4895,6 +5043,143 @@ document
                 "Producto seleccionado para despacho:",
                 producto
             );
+        }
+    );
+
+document
+    .getElementById(
+        "dispatchAddProduct"
+    )
+    .addEventListener(
+        "click",
+        () => {
+
+            const producto =
+                obtenerProductoDespachoSeleccionado();
+
+            const cantidad =
+                Number(
+                    document.getElementById(
+                        "dispatchQuantity"
+                    ).value
+                );
+
+            if (!producto) {
+
+                mostrarToast(
+                    "Debes seleccionar un producto."
+                );
+
+                return;
+            }
+
+            if (
+                !Number.isInteger(cantidad) ||
+                cantidad <= 0
+            ) {
+
+                mostrarToast(
+                    "La cantidad debe ser un número entero mayor que cero."
+                );
+
+                return;
+            }
+
+            const disponible =
+                calcularDisponibleDespacho(
+                    producto
+                );
+
+            if (cantidad > disponible) {
+
+                mostrarToast(
+                    `Stock disponible insuficiente. Disponible: ${disponible}.`
+                );
+
+                return;
+            }
+
+            const yaAgregado =
+                dispatchLines.some(
+                    linea =>
+                        linea.productoId ===
+                        producto.id
+                );
+
+            if (yaAgregado) {
+
+                mostrarToast(
+                    "Este producto ya fue agregado al despacho."
+                );
+
+                return;
+            }
+
+            const precioSinItbis =
+                Number(
+                    producto.precio_venta || 0
+                );
+
+            const tasaItbis =
+                Number(
+                    producto.tasa_itbis || 0
+                );
+
+            const itbisUnitario =
+                precioSinItbis *
+                tasaItbis;
+
+            const precioConItbis =
+                precioSinItbis +
+                itbisUnitario;
+
+            const subtotal =
+                precioSinItbis *
+                cantidad;
+
+            const itbisLinea =
+                itbisUnitario *
+                cantidad;
+
+            const totalLinea =
+                precioConItbis *
+                cantidad;
+
+            dispatchLines.push({
+                productoId:
+                    producto.id,
+
+                productoNombre:
+                    `${producto.id} · ${producto.nombre}`,
+
+                disponible,
+
+                cantidad,
+
+                precioSinItbis,
+
+                tasaItbis,
+
+                itbisUnitario,
+
+                precioConItbis,
+
+                subtotal,
+
+                itbisLinea,
+
+                totalLinea
+            });
+
+            renderizarLineasDespacho();
+
+            document.getElementById(
+                "dispatchProduct"
+            ).value = "";
+
+            document.getElementById(
+                "dispatchQuantity"
+            ).value = "";
         }
     );
 
