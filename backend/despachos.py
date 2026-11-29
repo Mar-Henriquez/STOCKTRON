@@ -153,6 +153,70 @@ def registrar_despacho(con, datos, lineas, usuario_id, ahora=None):
     if ahora is None:
         ahora = datetime.now()
 
+        errores_datos = []
+
+    origen = str(
+        datos.get(
+            "origen",
+            ""
+        )
+    ).strip()
+
+    cliente = str(
+        datos.get(
+            "cliente",
+            ""
+        )
+    ).strip()
+
+    metodo_entrega = str(
+        datos.get(
+            "metodo_entrega",
+            ""
+        )
+    ).strip()
+
+    fecha_entrega = str(
+        datos.get(
+            "fecha_entrega",
+            ""
+        )
+    ).strip()
+
+    if origen not in (
+        "TD-01",
+        "TD-02",
+        "TD-03"
+    ):
+        errores_datos.append(
+            "Debe indicar un origen de despacho válido."
+        )
+
+    if not cliente:
+        errores_datos.append(
+            "El cliente o razón social es obligatorio."
+        )
+
+    if metodo_entrega not in (
+        "DOMICILIO",
+        "TRANSPORTISTA",
+        "RETIRO"
+    ):
+        errores_datos.append(
+            "Debe indicar un método de entrega válido."
+        )
+
+    if not fecha_entrega:
+        errores_datos.append(
+            "La fecha programada de entrega es obligatoria."
+        )
+
+    if errores_datos:
+        return {
+            "aprobado": False,
+            "errores": errores_datos
+        }
+
     errores = validar_lineas_despacho(
         con,
         lineas
