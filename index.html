@@ -1395,7 +1395,89 @@
                 </p>
             </div>
 
-            <div id="dispatchProductLines"></div>
+           <div class="table-container">
+
+    <table class="dispatch-products-table">
+
+        <thead>
+            <tr>
+                <th>Producto</th>
+                <th>Disponible</th>
+                <th>Cantidad</th>
+                <th>Precio s/ITBIS</th>
+                <th>Tasa</th>
+                <th>ITBIS unit.</th>
+                <th>Precio c/ITBIS</th>
+                <th>Total línea</th>
+            </tr>
+        </thead>
+
+        <tbody id="dispatchProductLines">
+
+            <tr>
+                <td colspan="8">
+                    Selecciona un producto para iniciar el despacho.
+                </td>
+            </tr>
+
+        </tbody>
+
+    </table>
+
+</div>
+
+<div class="form-grid dispatch-add-product">
+
+    <div class="form-group">
+
+        <label for="dispatchProduct">
+            Producto
+        </label>
+
+        <select
+            id="dispatchProduct"
+        >
+            <option value="">
+                Selecciona un producto
+            </option>
+        </select>
+
+    </div>
+
+    <div class="form-group">
+
+        <label for="dispatchQuantity">
+            Cantidad
+        </label>
+
+        <input
+            type="number"
+            id="dispatchQuantity"
+            min="1"
+            step="1"
+        >
+
+    </div>
+
+</div>
+
+<button
+    type="button"
+    class="secondary-button"
+    id="dispatchAddProduct"
+>
+    + Agregar producto
+</button>
+
+<div
+    id="dispatchTotals"
+    class="review-card"
+>
+    <p>Subtotal: RD$ 0.00</p>
+    <p>ITBIS: RD$ 0.00</p>
+    <strong>Total: RD$ 0.00</strong>
+</div>
+            
 
         </div>
 
