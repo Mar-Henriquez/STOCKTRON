@@ -5474,11 +5474,18 @@ function actualizarCamposOrigenDespacho() {
             "dispatchSupportDocument"
         );
 
+        const camposPrecioManual =
+        document.getElementById(
+            "dispatchManualPriceFields"
+        );
+
 
     const usaFactura =
         origen === "TD-01" ||
         origen === "TD-02";
 
+        const esManual =
+        origen === "TD-03";
 
     factura.required =
         usaFactura;
@@ -5506,6 +5513,21 @@ function actualizarCamposOrigenDespacho() {
 
     respaldo.disabled =
         usaFactura;
+
+        camposPrecioManual.classList.toggle(
+        "hidden",
+        !esManual
+    );
+
+        document.getElementById(
+        "dispatchManualPrice"
+    ).required =
+        esManual;
+
+    document.getElementById(
+        "dispatchPriceReason"
+    ).required =
+        esManual;
 
 
     if (origen === "TD-03") {
