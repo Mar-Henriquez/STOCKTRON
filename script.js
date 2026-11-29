@@ -5832,6 +5832,51 @@ function actualizarTipoComprobanteDespacho() {
 
     }
 
+function actualizarCamposEntregaDespacho() {
+
+    const metodo =
+        document.getElementById(
+            "dispatchDeliveryMethod"
+        ).value;
+
+    const camposEnvio =
+        document.getElementById(
+            "dispatchShippingFields"
+        );
+
+    const esRetiro =
+        metodo === "RETIRO";
+
+    camposEnvio.classList.toggle(
+        "hidden",
+        esRetiro
+    );
+
+    const camposObligatoriosEnvio = [
+        "dispatchRecipient",
+        "dispatchProvince",
+        "dispatchMunicipality",
+        "dispatchSector",
+        "dispatchAddress"
+    ];
+
+    camposObligatoriosEnvio.forEach(
+        id => {
+            document.getElementById(id).required =
+                !esRetiro && metodo !== "";
+        }
+    );
+}
+
+document
+    .getElementById(
+        "dispatchDeliveryMethod"
+    )
+    .addEventListener(
+        "change",
+        actualizarCamposEntregaDespacho
+    );
+
 document
     .getElementById("dispatchOrigin")
     .addEventListener(
