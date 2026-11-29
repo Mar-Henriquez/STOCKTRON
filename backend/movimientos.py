@@ -528,6 +528,7 @@ def _registrar(con, direccion, producto_id, cantidad, tipo, usuario_id, datos, a
         ).fetchone()
 
         stock_ant = prod["stock_actual"]
+        
         if tipo == "TS-01":
 
             try:
