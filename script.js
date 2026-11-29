@@ -6196,6 +6196,209 @@ document
                 dispatchStep -= 1;
             }
 
+document
+    .getElementById("dispatchForm")
+    .addEventListener(
+        "submit",
+        async evento => {
+
+            evento.preventDefault();
+
+            const datos = {
+                origen:
+                    document.getElementById(
+                        "dispatchOrigin"
+                    ).value,
+
+                factura:
+                    document.getElementById(
+                        "dispatchInvoice"
+                    ).value.trim() || null,
+
+                tipo_comprobante:
+                    document.getElementById(
+                        "dispatchInvoiceType"
+                    ).value || null,
+
+                fecha_factura:
+                    document.getElementById(
+                        "dispatchInvoiceDate"
+                    ).value || null,
+
+                cliente:
+                    document.getElementById(
+                        "dispatchClient"
+                    ).value.trim(),
+
+                identificacion_fiscal:
+                    document.getElementById(
+                        "dispatchTaxId"
+                    ).value.trim() || null,
+
+                telefono_cliente:
+                    document.getElementById(
+                        "dispatchPhone"
+                    ).value.trim() || null,
+
+                documento_respaldo:
+                    document.getElementById(
+                        "dispatchSupportDocument"
+                    ).value.trim() || null,
+
+                metodo_entrega:
+                    document.getElementById(
+                        "dispatchDeliveryMethod"
+                    ).value,
+
+                fecha_entrega:
+                    document.getElementById(
+                        "dispatchDeliveryDate"
+                    ).value,
+
+                transportista:
+                    document.getElementById(
+                        "dispatchCarrier"
+                    ).value.trim() || null,
+
+                destinatario:
+                    document.getElementById(
+                        "dispatchRecipient"
+                    ).value.trim() || null,
+
+                telefono_contacto:
+                    document.getElementById(
+                        "dispatchContactPhone"
+                    ).value.trim(),
+
+                provincia:
+                    document.getElementById(
+                        "dispatchProvince"
+                    ).value.trim() || null,
+
+                municipio:
+                    document.getElementById(
+                        "dispatchMunicipality"
+                    ).value.trim() || null,
+
+                sector:
+                    document.getElementById(
+                        "dispatchSector"
+                    ).value.trim() || null,
+
+                direccion:
+                    document.getElementById(
+                        "dispatchAddress"
+                    ).value.trim() || null,
+
+                referencia:
+                    document.getElementById(
+                        "dispatchReference"
+                    ).value.trim() || null,
+
+                numero_guia: null,
+
+                observacion:
+                    document.getElementById(
+                        "dispatchObservation"
+                    ).value.trim() || null
+            };
+
+            const lineas =
+                dispatchLines.map(
+                    linea => ({
+                        producto_id:
+                            linea.productoId,
+
+                        cantidad:
+                            linea.cantidad,
+
+                        precio_sin_itbis:
+                            linea.precioSinItbis,
+
+                        tasa_itbis:
+                            linea.tasaItbis,
+
+                        itbis_unitario:
+                            linea.itbisUnitario,
+
+                        precio_con_itbis:
+                            linea.precioConItbis,
+
+                        subtotal:
+                            linea.subtotal,
+
+                        itbis_linea:
+                            linea.itbisLinea,
+
+                        total_linea:
+                            linea.totalLinea,
+
+                        motivo_precio:
+                            document.getElementById(
+                                "dispatchPriceReason"
+                            ).value.trim() || null,
+
+                        autorizado_por:
+                            document.getElementById(
+                                "dispatchAuthorizationUser"
+                            ).value.trim() || null
+                    })
+                );
+
+            const usuarioId =
+                document.getElementById(
+                    "dispatchOperator"
+                ).value;
+
+            try {
+
+                const respuesta = await fetch(
+                    "/api/dispatch-orders",
+                    {
+                        method: "POST",
+
+                        headers: {
+                            "Content-Type":
+                                "application/json"
+                        },
+
+                        body: JSON.stringify({
+                            datos,
+                            lineas,
+                            usuario_id:
+                                usuarioId
+                        })
+                    }
+                );
+
+                const resultado =
+                    await respuesta.json();
+
+                if (!respuesta.ok) {
+
+                    mostrarToast(
+                        resultado.errores?.[0] ||
+                        "No se pudo registrar el despacho."
+                    );
+
+                    return;
+                }
+
+                mostrarToast(
+                    `Despacho ${resultado.folio} aprobado correctamente.`
+                );
+
+            } catch (error) {
+
+                console.error(error);
+
+                mostrarToast(
+                    "No se pudo conectar con el servidor."
+                );
+            }
+        }
+    );
+
 
             actualizarPasoDespacho();
         }
