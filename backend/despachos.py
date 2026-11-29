@@ -197,6 +197,82 @@ def registrar_despacho(con, datos, lineas, usuario_id, ahora=None):
             linea["precio_sin_itbis"]
         )
 
+                if precio_sin_itbis <= 0:
+            return {
+                "aprobado": False,
+                "errores": [
+                    "El precio unitario debe ser mayor que cero."
+                ]
+            }
+
+        if datos.get("origen") == "TD-03":
+            motivo_precio = str(
+                linea.get(
+                    "motivo_precio",
+                    ""
+                )
+            ).strip()
+
+            if not motivo_precio:
+                return {
+                    "aprobado": False,
+                    "errores": [
+                        "El despacho manual TD-03 requiere "
+                        "un motivo para el precio impuesto."
+                    ]
+                }
+
+            costo_referencia = float(
+                producto["costo_referencia"] or 0
+            )
+
+            if (
+                precio_sin_itbis <
+                costo_referencia
+            ):
+                autorizador_id = str(
+                    linea.get(
+                        "autorizado_por",
+                        ""
+                    )
+                ).strip()
+
+                if not autorizador_id:
+                    return {
+                        "aprobado": False,
+                        "errores": [
+                            "El precio está por debajo del costo "
+                            "de referencia y requiere autorización "
+                            "de un Administrador."
+                        ]
+                    }
+
+                autorizador = con.execute(
+                    """
+                    SELECT id, rol, estado
+                    FROM usuarios
+                    WHERE id = ?
+                    """,
+                    (
+                        autorizador_id,
+                    )
+                ).fetchone()
+
+                if (
+                    autorizador is None
+                    or autorizador["rol"] !=
+                    "Administrador"
+                    or autorizador["estado"] !=
+                    "Activo"
+                ):
+                    return {
+                        "aprobado": False,
+                        "errores": [
+                            "El usuario indicado no es un "
+                            "Administrador activo."
+                        ]
+                    }
+
         itbis_unitario = (
             precio_sin_itbis *
             tasa_itbis
