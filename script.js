@@ -4779,7 +4779,68 @@ document
 ========================================================= */
 
 let dispatchStep = 1;
+let dispatchProducts = [];
 
+async function cargarDatosDespachos() {
+
+    try {
+
+        const respuesta =
+            await fetch("/api/products");
+
+        if (!respuesta.ok) {
+
+            throw new Error(
+                "No se pudieron cargar los productos para despachos."
+            );
+        }
+
+        dispatchProducts =
+            await respuesta.json();
+
+        const productSelect =
+            document.getElementById(
+                "dispatchProduct"
+            );
+
+        productSelect.innerHTML = `
+            <option value="">
+                Selecciona un producto
+            </option>
+        `;
+
+        dispatchProducts.forEach(
+            producto => {
+
+                const opcion =
+                    document.createElement(
+                        "option"
+                    );
+
+                opcion.value =
+                    producto.id;
+
+                opcion.textContent =
+                    `${producto.id} · ${producto.nombre}` +
+                    `${
+                        producto.marca
+                            ? " · " + producto.marca
+                            : ""
+                    }`;
+
+                productSelect.appendChild(
+                    opcion
+                );
+            }
+        );
+
+    } catch (error) {
+
+        mostrarToast(
+            error.message
+        );
+    }
+}
 
 function actualizarPasoDespacho() {
 
@@ -5279,7 +5340,8 @@ async function iniciarAplicacion() {
     cargarMovimientos(),
     cargarDatosEntradas(),
     cargarProveedoresEntradas(),
-    cargarDatosSalidas()
+    cargarDatosSalidas(),
+    cargarDatosDespachos()
 ]);
 
     document.getElementById(
