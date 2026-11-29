@@ -5832,14 +5832,6 @@ function actualizarTipoComprobanteDespacho() {
 
     }
 
-
-document
-    .getElementById("dispatchOrigin")
-    .addEventListener(
-        "change",
-        actualizarCamposOrigenDespacho
-    );
-
 document
     .getElementById("dispatchInvoice")
     .addEventListener(
