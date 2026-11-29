@@ -223,22 +223,22 @@ def _validar(
                 f"{campo.replace('_', ' ')}."
             )
 
-    if direccion == "SALIDA":
+        if direccion == "SALIDA":
 
-    stock_reservado = int(
-        prod["stock_reservado"] or 0
-    )
-
-    disponible = max(
-        int(prod["stock_actual"]) - stock_reservado,
-        0
-    )
-
-    if cant and cant > disponible:
-        errores.append(
-            f"Stock disponible insuficiente: solo hay "
-            f"{disponible} unidades no reservadas."
+        stock_reservado = int(
+            prod["stock_reservado"] or 0
         )
+
+        disponible = max(
+            int(prod["stock_actual"]) - stock_reservado,
+            0
+        )
+
+        if cant and cant > disponible:
+            errores.append(
+                f"Stock disponible insuficiente: solo hay "
+                f"{disponible} unidades no reservadas."
+            )
 
     else:
         errores += _validar_entrada(
@@ -248,7 +248,7 @@ def _validar(
             datos,
             ahora
         )
-
+        
     return errores
     
 def _buscar_proveedor_id(con, datos):
