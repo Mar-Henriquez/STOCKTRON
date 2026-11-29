@@ -1601,7 +1601,211 @@
                 </p>
             </div>
 
-            <div id="dispatchDeliveryFields"></div>
+            <div id="dispatchDeliveryFields">
+
+    <div class="form-grid">
+
+        <div class="form-group">
+            <label for="dispatchDeliveryMethod">
+                Método de entrega *
+            </label>
+
+            <select id="dispatchDeliveryMethod">
+                <option value="">
+                    Selecciona...
+                </option>
+
+                <option value="DOMICILIO">
+                    Envío a domicilio
+                </option>
+
+                <option value="TRANSPORTISTA">
+                    Transportista externo
+                </option>
+
+                <option value="RETIRO">
+                    Retiro en tienda
+                </option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label for="dispatchDeliveryDate">
+                Fecha programada de entrega *
+            </label>
+
+            <input
+                type="date"
+                id="dispatchDeliveryDate"
+            >
+        </div>
+
+    </div>
+
+
+    <div
+        id="dispatchShippingFields"
+    >
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="dispatchCarrier">
+                    Transportista
+                </label>
+
+                <input
+                    type="text"
+                    id="dispatchCarrier"
+                    maxlength="40"
+                    placeholder="Mensajería propia o empresa externa"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="dispatchRecipient">
+                    Destinatario *
+                </label>
+
+                <input
+                    type="text"
+                    id="dispatchRecipient"
+                    maxlength="60"
+                    placeholder="Persona que recibirá"
+                >
+            </div>
+
+        </div>
+
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="dispatchContactPhone">
+                    Teléfono de contacto *
+                </label>
+
+                <input
+                    type="tel"
+                    id="dispatchContactPhone"
+                    placeholder="809-555-0142"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="dispatchProvince">
+                    Provincia *
+                </label>
+
+                <input
+                    type="text"
+                    id="dispatchProvince"
+                    maxlength="40"
+                    placeholder="Provincia"
+                >
+            </div>
+
+        </div>
+
+
+        <div class="form-grid">
+
+            <div class="form-group">
+                <label for="dispatchMunicipality">
+                    Municipio *
+                </label>
+
+                <input
+                    type="text"
+                    id="dispatchMunicipality"
+                    maxlength="40"
+                    placeholder="Municipio"
+                >
+            </div>
+
+            <div class="form-group">
+                <label for="dispatchSector">
+                    Sector *
+                </label>
+
+                <input
+                    type="text"
+                    id="dispatchSector"
+                    maxlength="40"
+                    placeholder="Sector"
+                >
+            </div>
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label for="dispatchAddress">
+                Calle y número *
+            </label>
+
+            <input
+                type="text"
+                id="dispatchAddress"
+                maxlength="80"
+                placeholder="Calle y número"
+            >
+
+        </div>
+
+
+        <div class="form-group">
+
+            <label for="dispatchReference">
+                Referencia
+            </label>
+
+            <input
+                type="text"
+                id="dispatchReference"
+                maxlength="100"
+                placeholder="Punto de referencia"
+            >
+
+        </div>
+
+    </div>
+
+
+    <div class="form-grid">
+
+        <div class="form-group">
+            <label for="dispatchGuideNumber">
+                Número de guía
+            </label>
+
+            <input
+                type="text"
+                id="dispatchGuideNumber"
+                maxlength="15"
+                placeholder="Se registra al salir"
+                disabled
+            >
+        </div>
+
+        <div class="form-group">
+            <label for="dispatchObservation">
+                Observación
+            </label>
+
+            <input
+                type="text"
+                id="dispatchObservation"
+                maxlength="250"
+                placeholder="Indicaciones adicionales"
+            >
+        </div>
+
+    </div>
+
+</div>
+            
 
         </div>
 
