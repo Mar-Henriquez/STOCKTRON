@@ -130,6 +130,64 @@ def create_app(ruta_bd=None, reloj=datetime.now):
     def entrada():
         return _registrar(registrar_entrada)
 
+    @app.post("/api/dispatch-orders")
+    def crear_despacho():
+        cuerpo = request.get_json(silent=True)
+
+        if not isinstance(cuerpo, dict):
+            return jsonify({
+                "aprobado": False,
+                "errores": [
+                    "El cuerpo de la petición debe ser un JSON."
+                ]
+            }), 400
+
+        datos = cuerpo.get("datos")
+        lineas = cuerpo.get("lineas")
+        usuario_id = cuerpo.get("usuario_id")
+
+        if not isinstance(datos, dict):
+            return jsonify({
+                "aprobado": False,
+                "errores": [
+                    "Los datos del despacho son obligatorios."
+                ]
+            }), 400
+
+        if not isinstance(lineas, list):
+            return jsonify({
+                "aprobado": False,
+                "errores": [
+                    "Las líneas del despacho deben ser una lista."
+                ]
+            }), 400
+
+        if not usuario_id:
+            return jsonify({
+                "aprobado": False,
+                "errores": [
+                    "Debe indicar el usuario responsable."
+                ]
+            }), 400
+
+        resultado = registrar_despacho(
+            con(),
+            datos,
+            lineas,
+            usuario_id,
+            reloj()
+        )
+
+        codigo = (
+            201
+            if resultado["aprobado"]
+            else _codigo_http(
+                resultado["errores"]
+            )
+        )
+
+        return jsonify(resultado), codigo
+
     @app.get("/api/movements")
     def movimientos():
         a = request.args
