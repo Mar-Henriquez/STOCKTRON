@@ -197,6 +197,15 @@ def iniciar_bd(con, con_datos_demo=True):
         )
     }
 
+        if "stock_reservado" not in columnas_productos:
+        con.execute(
+            """
+            ALTER TABLE productos
+            ADD COLUMN stock_reservado INTEGER DEFAULT 0
+            """
+        )
+            
+
     if "precio_venta" not in columnas_productos:
         con.execute(
             """
@@ -212,6 +221,15 @@ def iniciar_bd(con, con_datos_demo=True):
             ADD COLUMN tasa_itbis REAL DEFAULT 0.18
             """
         )
+
+    con.execute(
+        """
+        UPDATE productos
+        SET stock_reservado = 0
+        WHERE stock_reservado IS NULL
+        """
+    )
+
 
     con.execute(
         """
