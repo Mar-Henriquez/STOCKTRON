@@ -5833,6 +5833,17 @@ function actualizarTipoComprobanteDespacho() {
     }
 
 document
+    .getElementById("dispatchOrigin")
+    .addEventListener(
+        "change",
+        () => {
+            actualizarCamposOrigenDespacho();
+            actualizarAutorizacionPrecioDespacho();
+        }
+    );
+
+
+document
     .getElementById("dispatchInvoice")
     .addEventListener(
         "input",
