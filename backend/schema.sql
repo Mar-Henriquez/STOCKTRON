@@ -126,6 +126,12 @@ CREATE TABLE IF NOT EXISTS detalle_movimiento (
                                 OR total_compra >= 0
                             ),
 
+    precio_unitario         REAL,
+    tasa_itbis              REAL,
+    subtotal_venta          REAL,
+    itbis_venta             REAL,
+    total_venta             REAL,
+
     destino                 TEXT,
     destinatario            TEXT,
     origen                  TEXT,
