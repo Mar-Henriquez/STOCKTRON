@@ -11,35 +11,7 @@ RUTA_BD = os.path.join(CARPETA, "stockcontrol.db")
 # =========================================================
 # TIPOS DE MOVIMIENTO
 
-    # -----------------------------------------------------
-    # Migración de detalle_movimiento
-    # -----------------------------------------------------
 
-    columnas_detalle_movimiento = {
-        fila["name"]
-        for fila in con.execute(
-            "PRAGMA table_info(detalle_movimiento)"
-        )
-    }
-
-    columnas_venta = {
-        "precio_unitario": "REAL",
-        "tasa_itbis": "REAL",
-        "subtotal_venta": "REAL",
-        "itbis_venta": "REAL",
-        "total_venta": "REAL",
-    }
-
-    for nombre, tipo in columnas_venta.items():
-
-        if nombre not in columnas_detalle_movimiento:
-            con.execute(
-                f"""
-                ALTER TABLE detalle_movimiento
-                ADD COLUMN {nombre} {tipo}
-                """
-            )
-            
 
 # (codigo, nombre, direccion, restringido)
 #
@@ -294,7 +266,37 @@ def iniciar_bd(con, con_datos_demo=True):
         WHERE tasa_itbis IS NULL
         """
     )
-    
+
+
+        # -----------------------------------------------------
+    # Migración de detalle_movimiento
+    # -----------------------------------------------------
+
+    columnas_detalle_movimiento = {
+        fila["name"]
+        for fila in con.execute(
+            "PRAGMA table_info(detalle_movimiento)"
+        )
+    }
+
+    columnas_venta = {
+        "precio_unitario": "REAL",
+        "tasa_itbis": "REAL",
+        "subtotal_venta": "REAL",
+        "itbis_venta": "REAL",
+        "total_venta": "REAL",
+    }
+
+    for nombre, tipo in columnas_venta.items():
+
+        if nombre not in columnas_detalle_movimiento:
+            con.execute(
+                f"""
+                ALTER TABLE detalle_movimiento
+                ADD COLUMN {nombre} {tipo}
+                """
+            )
+            
     # -----------------------------------------------------
     # Tipos de movimiento
     # -----------------------------------------------------
