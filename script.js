@@ -3474,29 +3474,51 @@ function renderizarCamposSalida() {
 
     if (tipo === "TS-01") {
 
-        contenedor.innerHTML = `
+                contenedor.innerHTML = `
+
+            <div class="form-note">
+                Venta directa. Si la venta proviene de un despacho,
+                no registres otra salida manual.
+            </div>
 
             <div class="dynamic-fields-grid">
 
                 <div class="form-group">
+                    <label for="exitReference">
+                        Número de factura
+                    </label>
 
-                  <label for="exitReference">
-                  Número de factura
-                  </label>
-                  <input
-                  type="text"
-                  id="exitReference"
-                  placeholder="Ej. E310000000057"
-                  required
-                  >
-
+                    <input
+                        type="text"
+                        id="exitReference"
+                        placeholder="Ej. E310000000057"
+                        required
+                    >
                 </div>
 
-                ${campoObservacionSalida()}
+                <div class="form-group">
+                    <label for="exitUnitPrice">
+                        Precio unitario sin ITBIS
+                    </label>
+
+                    <input
+                        type="number"
+                        id="exitUnitPrice"
+                        min="0.01"
+                        step="0.01"
+                        required
+                    >
+                </div>
 
             </div>
-        `;
 
+            <div class="form-note" id="exitPriceSummary">
+                Ingresa cantidad y precio para calcular subtotal,
+                ITBIS y total.
+            </div>
+
+            ${campoObservacionSalida()}
+        `;
         return;
     }
 
