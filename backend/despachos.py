@@ -197,7 +197,7 @@ def registrar_despacho(con, datos, lineas, usuario_id, ahora=None):
             linea["precio_sin_itbis"]
         )
 
-                if precio_sin_itbis <= 0:
+        if precio_sin_itbis <= 0:
             return {
                 "aprobado": False,
                 "errores": [
