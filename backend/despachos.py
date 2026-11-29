@@ -164,7 +164,7 @@ def registrar_despacho(con, datos, lineas, usuario_id, ahora=None):
             "errores": errores
         }
 
-        factura = str(
+    factura = str(
         datos.get(
             "factura",
             ""
