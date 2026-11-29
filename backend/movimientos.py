@@ -223,7 +223,7 @@ def _validar(
                 f"{campo.replace('_', ' ')}."
             )
 
-        if direccion == "SALIDA":
+    if direccion == "SALIDA":
 
         stock_reservado = int(
             prod["stock_reservado"] or 0
