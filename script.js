@@ -4987,22 +4987,45 @@ function renderizarLineasDespacho() {
                     )}
                 </td>
 
-                <td>
+                                <td>
                     ${formatearDineroDespacho(
                         linea.totalLinea
                     )}
                 </td>
+
+                <td>
+                    <button
+                        type="button"
+                        class="secondary-button dispatch-remove-line"
+                        data-product-id="${linea.productoId}"
+                    >
+                        Eliminar
+                    </button>
+                </td>
             `;
 
-            <td>
-    <button
-        type="button"
-        class="secondary-button dispatch-remove-line"
-        data-product-id="${linea.productoId}"
-    >
-        Eliminar
-    </button>
-</td>
+            cuerpo.appendChild(
+                fila
+            );
+
+            fila
+                .querySelector(
+                    ".dispatch-remove-line"
+                )
+                .addEventListener(
+                    "click",
+                    () => {
+
+                        dispatchLines =
+                            dispatchLines.filter(
+                                item =>
+                                    item.productoId !==
+                                    linea.productoId
+                            );
+
+                        renderizarLineasDespacho();
+                    }
+                );
     
 
             cuerpo.appendChild(
