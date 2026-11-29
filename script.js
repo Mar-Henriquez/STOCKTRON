@@ -5529,6 +5529,20 @@ function validarPasoDespacho() {
                 "dispatchSupportDocument"
             ).value.trim();
 
+    if (dispatchStep === 2) {
+        
+        if (dispatchLines.length === 0) {
+
+        mostrarToast(
+            "Debes agregar al menos un producto al despacho."
+        );
+
+        return false;
+    }
+}
+        return true;
+}
+
 
         if (!origen) {
 
