@@ -5662,6 +5662,98 @@ if (fechaFactura > hoy) {
         }
     }
 
+        if (dispatchStep === 3) {
+
+        const metodo =
+            document.getElementById(
+                "dispatchDeliveryMethod"
+            ).value;
+
+        const fechaEntrega =
+            document.getElementById(
+                "dispatchDeliveryDate"
+            ).value;
+
+        const telefono =
+            document.getElementById(
+                "dispatchContactPhone"
+            ).value.trim();
+
+        if (!metodo) {
+            mostrarToast(
+                "Debes seleccionar el método de entrega."
+            );
+            return false;
+        }
+
+        if (!fechaEntrega) {
+            mostrarToast(
+                "Debes indicar la fecha programada de entrega."
+            );
+            return false;
+        }
+
+        const hoy =
+            new Date()
+                .toISOString()
+                .split("T")[0];
+
+        if (fechaEntrega < hoy) {
+            mostrarToast(
+                "La fecha programada de entrega no puede ser anterior a hoy."
+            );
+            return false;
+        }
+
+        if (!telefono) {
+            mostrarToast(
+                "Debes indicar el teléfono de contacto."
+            );
+            return false;
+        }
+
+        if (metodo !== "RETIRO") {
+
+            const destinatario =
+                document.getElementById(
+                    "dispatchRecipient"
+                ).value.trim();
+
+            const provincia =
+                document.getElementById(
+                    "dispatchProvince"
+                ).value.trim();
+
+            const municipio =
+                document.getElementById(
+                    "dispatchMunicipality"
+                ).value.trim();
+
+            const sector =
+                document.getElementById(
+                    "dispatchSector"
+                ).value.trim();
+
+            const direccion =
+                document.getElementById(
+                    "dispatchAddress"
+                ).value.trim();
+
+            if (
+                !destinatario ||
+                !provincia ||
+                !municipio ||
+                !sector ||
+                !direccion
+            ) {
+                mostrarToast(
+                    "Completa los datos obligatorios de la dirección de entrega."
+                );
+                return false;
+            }
+        }
+    }
+
     return true;
 }
 
