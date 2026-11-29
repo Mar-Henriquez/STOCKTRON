@@ -10,7 +10,7 @@ from datetime import date, datetime
 
 # Datos obligatorios según el tipo (columna "Datos" de tus tablas).
 CAMPOS_REQUERIDOS = {
-    "TS-01": ["referencia"],                       # referencia de venta
+    "TS-01": ["referencia", "precio_unitario"],                       # referencia de venta
     "TS-02": ["observacion"],                      # descripción del daño
     "TS-03": ["fecha_vencimiento", "observacion"],
     "TS-04": ["proveedor", "motivo"],
@@ -221,6 +221,23 @@ def _validar(
             errores.append(
                 f"Falta el dato obligatorio: "
                 f"{campo.replace('_', ' ')}."
+            )
+
+        if tipo == "TS-01":
+
+        try:
+            precio_unitario = float(
+                datos.get("precio_unitario")
+            )
+        except (TypeError, ValueError):
+            precio_unitario = None
+
+        if (
+            precio_unitario is None
+            or precio_unitario <= 0
+        ):
+            errores.append(
+                "El precio unitario debe ser mayor que cero."
             )
 
     if direccion == "SALIDA":
