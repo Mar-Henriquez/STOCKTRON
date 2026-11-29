@@ -4919,6 +4919,23 @@ function validarPasoDespacho() {
                 return false;
             }
 
+            const formatoFactura =
+    /^E(31|32)\d{10}$/;
+
+if (
+    !formatoFactura.test(
+        factura.toUpperCase()
+    )
+) {
+
+    mostrarToast(
+        "El e-NCF debe tener un formato válido, por ejemplo E310000000057."
+    );
+
+    return false;
+}
+            
+
 
             if (!tipoComprobante) {
 
@@ -4951,6 +4968,21 @@ function validarPasoDespacho() {
                 return false;
             }
         }
+
+        const hoy =
+    new Date()
+        .toISOString()
+        .split("T")[0];
+
+if (fechaFactura > hoy) {
+
+    mostrarToast(
+        "La fecha de la factura no puede ser posterior a hoy."
+    );
+
+    return false;
+}
+        
 
 
         if (
