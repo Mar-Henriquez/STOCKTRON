@@ -211,6 +211,66 @@ def registrar_despacho(con, datos, lineas, usuario_id, ahora=None):
             "La fecha programada de entrega es obligatoria."
         )
 
+        if fecha_entrega:
+        try:
+            fecha_programada = datetime.strptime(
+                fecha_entrega,
+                "%Y-%m-%d"
+            ).date()
+
+            if fecha_programada < ahora.date():
+                errores_datos.append(
+                    "La fecha programada de entrega "
+                    "no puede ser anterior a hoy."
+                )
+
+        except ValueError:
+            errores_datos.append(
+                "La fecha programada de entrega "
+                "no tiene un formato válido."
+            )
+
+    telefono_contacto = str(
+        datos.get(
+            "telefono_contacto",
+            ""
+        )
+    ).strip()
+
+    if not telefono_contacto:
+        errores_datos.append(
+            "El teléfono de contacto es obligatorio."
+        )
+
+    if metodo_entrega != "RETIRO":
+        campos_envio = {
+            "transportista":
+                "El transportista es obligatorio.",
+            "destinatario":
+                "El destinatario es obligatorio.",
+            "provincia":
+                "La provincia es obligatoria.",
+            "municipio":
+                "El municipio es obligatorio.",
+            "sector":
+                "El sector es obligatorio.",
+            "direccion":
+                "La calle y número son obligatorios."
+        }
+
+        for campo, mensaje in campos_envio.items():
+            valor = str(
+                datos.get(
+                    campo,
+                    ""
+                )
+            ).strip()
+
+            if not valor:
+                errores_datos.append(
+                    mensaje
+                )
+
     if errores_datos:
         return {
             "aprobado": False,
