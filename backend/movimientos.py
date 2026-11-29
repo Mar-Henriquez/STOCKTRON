@@ -529,7 +529,7 @@ def _registrar(con, direccion, producto_id, cantidad, tipo, usuario_id, datos, a
                               (cant, producto_id))
             nuevo = stock_ant + cant
 
-                    if tipo == "TE-01":
+            if tipo == "TE-01":
                 con.execute(
                     """
                     UPDATE productos
