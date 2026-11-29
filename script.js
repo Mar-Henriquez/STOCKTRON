@@ -5103,9 +5103,17 @@ function actualizarTipoComprobanteDespacho() {
         );
 
     if (!factura) {
-        tipo.value = "";
-        return;
-    }
+
+    tipo.value = "";
+
+    identificacionFiscal.required =
+        false;
+
+    identificacionFiscal.placeholder =
+        "RNC o cédula";
+
+    return;
+}
 
     const codigoTipo =
         factura.substring(1, 3);
