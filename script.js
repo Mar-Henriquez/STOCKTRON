@@ -4842,6 +4842,44 @@ async function cargarDatosDespachos() {
     }
 }
 
+function obtenerProductoDespachoSeleccionado() {
+
+    const productoId =
+        document.getElementById(
+            "dispatchProduct"
+        ).value;
+
+    if (!productoId) {
+        return null;
+    }
+
+    return dispatchProducts.find(
+        producto =>
+            producto.id === productoId
+    ) || null;
+}
+
+document
+    .getElementById("dispatchProduct")
+    .addEventListener(
+        "change",
+        () => {
+
+            const producto =
+                obtenerProductoDespachoSeleccionado();
+
+            if (!producto) {
+                return;
+            }
+
+            console.log(
+                "Producto seleccionado para despacho:",
+                producto
+            );
+        }
+    );
+
+
 function actualizarPasoDespacho() {
 
     document
