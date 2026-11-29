@@ -174,6 +174,7 @@ def _validar_entrada(con, prod, tipo, datos, ahora):
                     )
 
     return errores
+    
 def _validar(
     con,
     direccion,
@@ -228,7 +229,6 @@ def _validar(
             precio_unitario = float(
                 datos.get("precio_unitario")
             )
-
         except (TypeError, ValueError):
             precio_unitario = None
 
