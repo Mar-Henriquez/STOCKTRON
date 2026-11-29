@@ -5714,6 +5714,12 @@ if (fechaFactura > hoy) {
 
         if (metodo !== "RETIRO") {
 
+            const transportista =
+                document.getElementById(
+                    "dispatchCarrier"
+                ).value.trim();
+            
+
             const destinatario =
                 document.getElementById(
                     "dispatchRecipient"
@@ -5740,12 +5746,13 @@ if (fechaFactura > hoy) {
                 ).value.trim();
 
             if (
+                !transportista ||
                 !destinatario ||
                 !provincia ||
                 !municipio ||
                 !sector ||
                 !direccion
-            ) {
+            ){
                 mostrarToast(
                     "Completa los datos obligatorios de la dirección de entrega."
                 );
