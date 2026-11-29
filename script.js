@@ -4859,6 +4859,25 @@ function obtenerProductoDespachoSeleccionado() {
     ) || null;
 }
 
+function calcularDisponibleDespacho(producto) {
+
+    if (!producto) {
+        return 0;
+    }
+
+    const stockActual =
+        Number(producto.stock_actual || 0);
+
+    const stockReservado =
+        Number(producto.stock_reservado || 0);
+
+    return Math.max(
+        stockActual - stockReservado,
+        0
+    );
+}
+
+
 document
     .getElementById("dispatchProduct")
     .addEventListener(
