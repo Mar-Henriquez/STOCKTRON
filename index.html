@@ -1462,6 +1462,65 @@
 
 </div>
 
+<div
+    id="dispatchManualPriceFields"
+    class="hidden"
+>
+
+    <div class="form-grid">
+
+        <div class="form-group">
+
+            <label for="dispatchPriceMode">
+                Modo de precio
+            </label>
+
+            <select id="dispatchPriceMode">
+                <option value="SIN_ITBIS">
+                    Sin ITBIS
+                </option>
+
+                <option value="CON_ITBIS">
+                    Con ITBIS
+                </option>
+            </select>
+
+        </div>
+
+        <div class="form-group">
+
+            <label for="dispatchManualPrice">
+                Precio impuesto
+            </label>
+
+            <input
+                type="number"
+                id="dispatchManualPrice"
+                min="0.01"
+                step="0.01"
+            >
+
+        </div>
+
+    </div>
+
+    <div class="form-group">
+
+        <label for="dispatchPriceReason">
+            Motivo del precio impuesto
+        </label>
+
+        <input
+            type="text"
+            id="dispatchPriceReason"
+            maxlength="100"
+            placeholder="Justificación del precio aplicado"
+        >
+
+    </div>
+
+</div>
+
 <button
     type="button"
     class="secondary-button"
