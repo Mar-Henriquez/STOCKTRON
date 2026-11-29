@@ -5653,7 +5653,7 @@ function actualizarPasoDespacho() {
         dispatchStep !== 4
     );
 
-        if (dispatchStep === 4) {
+    if (dispatchStep === 4) {
         renderizarRevisionDespacho();
     } 
 }
