@@ -5073,12 +5073,73 @@ document
                 return;
             }
 
-            console.log(
-                "Producto seleccionado para despacho:",
-                producto
-            );
-        }
+            const origen =
+    document.getElementById(
+        "dispatchOrigin"
+    ).value;
+
+if (origen !== "TD-03") {
+    return;
+}
+
+const precioManual =
+    Number(
+        document.getElementById(
+            "dispatchManualPrice"
+        ).value
     );
+
+if (
+    !Number.isFinite(precioManual) ||
+    precioManual <= 0
+) {
+    return;
+}
+
+const tasaItbis =
+    Number(
+        producto.tasa_itbis || 0
+    );
+
+const modoPrecio =
+    document.getElementById(
+        "dispatchPriceMode"
+    ).value;
+
+const precioSinItbis =
+    modoPrecio === "CON_ITBIS"
+        ? precioManual / (1 + tasaItbis)
+        : precioManual;
+
+const costoReferencia =
+    Number(
+        producto.costo_referencia || 0
+    );
+
+const requiereAutorizacion =
+    costoReferencia > 0 &&
+    precioSinItbis < costoReferencia;
+
+const camposAutorizacion =
+    document.getElementById(
+        "dispatchAuthorizationFields"
+    );
+
+camposAutorizacion.classList.toggle(
+    "hidden",
+    !requiereAutorizacion
+);
+
+document.getElementById(
+    "dispatchAuthorizationUser"
+).required =
+    requiereAutorizacion;
+
+document.getElementById(
+    "dispatchAuthorizationPassword"
+).required =
+    requiereAutorizacion;
+            
 
 document
     .getElementById(
