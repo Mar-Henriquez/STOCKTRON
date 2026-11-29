@@ -5026,12 +5026,58 @@ function actualizarCamposOrigenDespacho() {
     }
 }
 
+function actualizarTipoComprobanteDespacho() {
+
+    const factura =
+        document.getElementById(
+            "dispatchInvoice"
+        ).value
+            .trim()
+            .toUpperCase();
+
+    const tipo =
+        document.getElementById(
+            "dispatchInvoiceType"
+        );
+
+    if (!factura) {
+        tipo.value = "";
+        return;
+    }
+
+    const codigoTipo =
+        factura.substring(1, 3);
+
+    if (codigoTipo === "31") {
+
+        tipo.value =
+            "31 · Crédito fiscal";
+
+    } else if (codigoTipo === "32") {
+
+        tipo.value =
+            "32 · Consumo";
+
+    } else {
+
+        tipo.value =
+            "Tipo no reconocido";
+    }
+}
+
 
 document
     .getElementById("dispatchOrigin")
     .addEventListener(
         "change",
         actualizarCamposOrigenDespacho
+    );
+
+document
+    .getElementById("dispatchInvoice")
+    .addEventListener(
+        "input",
+        actualizarTipoComprobanteDespacho
     );
 
 
