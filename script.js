@@ -5007,11 +5007,10 @@ function renderizarLineasDespacho() {
             cuerpo.appendChild(
                 fila
             );
-        }
-    );
-
-fila
-    .querySelector(
+            
+            
+            fila
+                .querySelector(
         ".dispatch-remove-line"
     )
     .addEventListener(
@@ -5026,10 +5025,13 @@ fila
                 );
 
             renderizarLineasDespacho();
+        
         }
+    
     );
-
-
+}
+    
+    );
 
 
     totales.innerHTML = `
