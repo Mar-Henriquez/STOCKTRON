@@ -150,8 +150,8 @@ def reservar_stock_despacho(con, lineas):
             )
 
 def registrar_despacho(con, datos, lineas, usuario_id, ahora=None):
-        if ahora is None:
-            ahora = datetime.now()
+    if ahora is None:
+        ahora = datetime.now()
 
     errores = validar_lineas_despacho(
         con,
