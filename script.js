@@ -5144,6 +5144,8 @@ function actualizarTipoComprobanteDespacho() {
             "RNC o cédula";
     }
 
+    }
+
 
 document
     .getElementById("dispatchOrigin")
