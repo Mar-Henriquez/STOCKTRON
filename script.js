@@ -5425,6 +5425,172 @@ if (requiereAutorizacion) {
         }
     );
 
+function renderizarRevisionDespacho() {
+
+    const contenedor =
+        document.getElementById(
+            "dispatchReview"
+        );
+
+    const origen =
+        document.getElementById(
+            "dispatchOrigin"
+        ).value;
+
+    const factura =
+        document.getElementById(
+            "dispatchInvoice"
+        ).value.trim();
+
+    const cliente =
+        document.getElementById(
+            "dispatchClient"
+        ).value.trim();
+
+    const metodo =
+        document.getElementById(
+            "dispatchDeliveryMethod"
+        ).value;
+
+    const fechaEntrega =
+        document.getElementById(
+            "dispatchDeliveryDate"
+        ).value;
+
+    const provincia =
+        document.getElementById(
+            "dispatchProvince"
+        ).value.trim();
+
+    const municipio =
+        document.getElementById(
+            "dispatchMunicipality"
+        ).value.trim();
+
+    const sector =
+        document.getElementById(
+            "dispatchSector"
+        ).value.trim();
+
+    const direccion =
+        document.getElementById(
+            "dispatchAddress"
+        ).value.trim();
+
+    const totalUnidades =
+        dispatchLines.reduce(
+            (acumulado, linea) =>
+                acumulado + linea.cantidad,
+            0
+        );
+
+    const subtotal =
+        dispatchLines.reduce(
+            (acumulado, linea) =>
+                acumulado + linea.subtotal,
+            0
+        );
+
+    const itbis =
+        dispatchLines.reduce(
+            (acumulado, linea) =>
+                acumulado + linea.itbisLinea,
+            0
+        );
+
+    const total =
+        dispatchLines.reduce(
+            (acumulado, linea) =>
+                acumulado + linea.totalLinea,
+            0
+        );
+
+    let nombreMetodo = "";
+
+    if (metodo === "DOMICILIO") {
+        nombreMetodo = "Envío a domicilio";
+    } else if (metodo === "TRANSPORTISTA") {
+        nombreMetodo = "Transportista externo";
+    } else if (metodo === "RETIRO") {
+        nombreMetodo = "Retiro en tienda";
+    }
+
+    const direccionCompleta =
+        metodo === "RETIRO"
+            ? "No aplica"
+            : [
+                direccion,
+                sector,
+                municipio,
+                provincia
+            ]
+                .filter(Boolean)
+                .join(", ");
+
+    contenedor.innerHTML = `
+        <h4>Resumen del despacho</h4>
+
+        <p>
+            <strong>Origen:</strong>
+            ${origen || "—"}
+        </p>
+
+        <p>
+            <strong>Factura:</strong>
+            ${factura || "Pendiente de comprobante fiscal"}
+        </p>
+
+        <p>
+            <strong>Cliente:</strong>
+            ${cliente || "—"}
+        </p>
+
+        <p>
+            <strong>Artículos:</strong>
+            ${dispatchLines.length} líneas ·
+            ${totalUnidades} unidades
+        </p>
+
+        <p>
+            <strong>Entrega:</strong>
+            ${nombreMetodo || "—"} ·
+            ${fechaEntrega || "—"}
+        </p>
+
+        <p>
+            <strong>Dirección:</strong>
+            ${direccionCompleta}
+        </p>
+
+        <hr>
+
+        <p>
+            <strong>Subtotal:</strong>
+            ${formatearDineroDespacho(subtotal)}
+        </p>
+
+        <p>
+            <strong>ITBIS:</strong>
+            ${formatearDineroDespacho(itbis)}
+        </p>
+
+        <p>
+            <strong>Total:</strong>
+            ${formatearDineroDespacho(total)}
+        </p>
+
+        <hr>
+
+        <p>
+            Al confirmar se reservarán
+            <strong>${totalUnidades} unidades</strong>.
+            La existencia física cambiará cuando
+            el despacho salga del almacén.
+        </p>
+    `;
+}
+
+
 
 function actualizarPasoDespacho() {
 
