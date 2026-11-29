@@ -153,7 +153,7 @@ def registrar_despacho(con, datos, lineas, usuario_id, ahora=None):
     if ahora is None:
         ahora = datetime.now()
 
-        errores_datos = []
+    errores_datos = []
 
     origen = str(
         datos.get(
