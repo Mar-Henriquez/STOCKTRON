@@ -5140,6 +5140,9 @@ document.getElementById(
 ).required =
     requiereAutorizacion;
             
+            }
+    );
+            
 
 document
     .getElementById(
