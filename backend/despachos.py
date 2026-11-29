@@ -211,7 +211,7 @@ def registrar_despacho(con, datos, lineas, usuario_id, ahora=None):
             "La fecha programada de entrega es obligatoria."
         )
 
-        if fecha_entrega:
+    if fecha_entrega:
         try:
             fecha_programada = datetime.strptime(
                 fecha_entrega,
