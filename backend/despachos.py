@@ -148,3 +148,6 @@ def reservar_stock_despacho(con, lineas):
                 f"No se pudo reservar stock para "
                 f"{producto_id}."
             )
+
+def registrar_despacho(con, datos, lineas, usuario_id, ahora=None):
+    
