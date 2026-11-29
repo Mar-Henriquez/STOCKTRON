@@ -4858,6 +4858,12 @@ function validarPasoDespacho() {
                 "dispatchInvoice"
             ).value.trim();
 
+                const identificacionFiscal =
+            document.getElementById(
+                "dispatchTaxId"
+            ).value.trim();
+        
+
         const tipoComprobante =
             document.getElementById(
                 "dispatchInvoiceType"
@@ -4918,6 +4924,18 @@ function validarPasoDespacho() {
 
                 mostrarToast(
                     "Debes indicar el tipo de comprobante."
+                );
+
+                return false;
+            }
+
+                        if (
+                tipoComprobante.startsWith("31") &&
+                !identificacionFiscal
+            ) {
+
+                mostrarToast(
+                    "El comprobante tipo 31 requiere RNC o cédula."
                 );
 
                 return false;
