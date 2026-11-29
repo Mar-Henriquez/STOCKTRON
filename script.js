@@ -6196,6 +6196,11 @@ document
                 dispatchStep -= 1;
             }
 
+            actualizarPasoDespacho();
+        }
+    );
+
+
 document
     .getElementById("dispatchForm")
     .addEventListener(
@@ -6356,12 +6361,10 @@ document
                     "/api/dispatch-orders",
                     {
                         method: "POST",
-
                         headers: {
                             "Content-Type":
                                 "application/json"
                         },
-
                         body: JSON.stringify({
                             datos,
                             lineas,
@@ -6398,12 +6401,6 @@ document
             }
         }
     );
-
-
-            actualizarPasoDespacho();
-        }
-    );
-
 
 document
     .getElementById("dispatchCancel")
