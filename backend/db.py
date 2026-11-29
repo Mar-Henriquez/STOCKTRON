@@ -247,7 +247,7 @@ def iniciar_bd(con, con_datos_demo=True):
         """
     )
 
-        con.execute(
+    con.execute(
         """
         UPDATE productos
         SET costo_referencia = 0
