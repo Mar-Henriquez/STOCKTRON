@@ -169,21 +169,69 @@ def registrar_despacho(con, datos, lineas, usuario_id, ahora=None):
         ahora
     )
 
-    subtotal = sum(
-        float(linea.get("subtotal", 0))
-        for linea in lineas
+    subtotal = 0.0
+itbis = 0.0
+total = 0.0
+
+for linea in lineas:
+    cantidad = int(
+        linea["cantidad"]
     )
 
-    itbis = sum(
-        float(linea.get("itbis_linea", 0))
-        for linea in lineas
+    producto = con.execute(
+        """
+        SELECT *
+        FROM productos
+        WHERE id = ?
+        """,
+        (
+            linea["producto_id"],
+        )
+    ).fetchone()
+
+    tasa_itbis = float(
+        producto["tasa_itbis"] or 0
     )
 
-    total = sum(
-        float(linea.get("total_linea", 0))
-        for linea in lineas
+    precio_sin_itbis = float(
+        linea["precio_sin_itbis"]
     )
 
+    itbis_unitario = (
+        precio_sin_itbis *
+        tasa_itbis
+    )
+
+    precio_con_itbis = (
+        precio_sin_itbis +
+        itbis_unitario
+    )
+
+    subtotal_linea = (
+        precio_sin_itbis *
+        cantidad
+    )
+
+    itbis_linea = (
+        itbis_unitario *
+        cantidad
+    )
+
+    total_linea = (
+        precio_con_itbis *
+        cantidad
+    )
+
+    linea["tasa_itbis"] = tasa_itbis
+    linea["itbis_unitario"] = itbis_unitario
+    linea["precio_con_itbis"] = precio_con_itbis
+    linea["subtotal"] = subtotal_linea
+    linea["itbis_linea"] = itbis_linea
+    linea["total_linea"] = total_linea
+
+    subtotal += subtotal_linea
+    itbis += itbis_linea
+    total += total_linea
     con.execute("BEGIN IMMEDIATE")
 
     try:
