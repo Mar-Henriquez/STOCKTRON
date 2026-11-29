@@ -376,6 +376,10 @@ async function cargarMovimientos() {
         if (movimientos.length === 0) {
 
             contenedor.innerHTML = `
+            <div class="form-note">
+    TS-01 manual es solo para una venta directa que no pasó por Despachos.
+    Si existe un despacho, no registres otra salida: la TS-01 se generará al salir la mercancía.
+</div>
                 <div class="empty-state">
                     Todavía no hay movimientos registrados.
                 </div>
